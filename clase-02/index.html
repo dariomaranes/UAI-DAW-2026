@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 02 - Lenguaje de Marcado de Hipertexto</title>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 02 - DAW 2026</h1>
+      <h2>Lenguaje de Marcado de Hipertexto</h2>
+    </header>
+
+    <main>
+
+      <section>
+        <h2>¿Qué es HTML?</h2>
+        <p>HTML son las siglas de <strong>HyperText Markup Language</strong>, cuya traducción al español es <em>Lenguaje de Marcado de Hipertexto</em>. Se trata del lenguaje estándar utilizado para estructurar el contenido de una página web.</p>
+        <p>HTML no es un lenguaje de programación. Es un lenguaje de marcado: utiliza etiquetas para describir y organizar el contenido de un documento.</p>
+        <p>Cuando hablamos de <strong>hipertexto</strong>, nos referimos a la posibilidad de conectar documentos entre sí mediante enlaces, permitiendo navegar de una página a otra dentro de un mismo sitio o hacia otros sitios distintos.</p>
+      </section>
+
+      <section>
+        <h2>HTML, CSS y JavaScript</h2>
+        <p>En el desarrollo web, HTML trabaja junto con otras dos tecnologías fundamentales:</p>
+        <ul>
+          <li><strong>HTML</strong>: estructura el contenido.</li>
+          <li><strong>CSS</strong>: define cómo se ve.</li>
+          <li><strong>JavaScript</strong>: define cómo se comporta.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Etiquetas HTML</h2>
+        <p>HTML está formado por <strong>etiquetas</strong>. Las etiquetas son fragmentos de código escritos entre signos angulares <strong>&lt; &gt;</strong>, y se utilizan para indicar al navegador cómo debe interpretar cada parte del contenido.</p>
+        <p>En muchos casos, las etiquetas tienen una apertura y un cierre:</p>
+        <p>&lt;p&gt; Este es un párrafo. &lt;/p&gt;</p>
+        <p>En este ejemplo:</p>
+        <ul>
+          <li><strong>&lt;p&gt;</strong> es la etiqueta de apertura.</li>
+          <li><strong>&lt;/p&gt;</strong> es la etiqueta de cierre.</li>
+          <li>El contenido se encuentra entre ambas.</li>
+        </ul>
+        <p>Existen también etiquetas que no requieren cierre, como <strong>&lt;img&gt;</strong> o <strong>&lt;br&gt;</strong>.</p>
+      </section>
+
+      <section>
+        <h2>Estructura básica de un documento HTML</h2>
+        <p>Todo documento HTML comienza con una estructura base que indica al navegador cómo interpretar el archivo:</p>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;title&gt;Título de la página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;Contenido visible de la página.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+        <p>Cada parte cumple una función específica:</p>
+        <ul>
+          <li><strong>&lt;!DOCTYPE html&gt;</strong>: indica que el documento está escrito en HTML5.</li>
+          <li><strong>&lt;html&gt;</strong>: contiene todo el contenido del documento.</li>
+          <li><strong>&lt;head&gt;</strong>: reúne información general de la página que no se muestra en el contenido principal.</li>
+          <li><strong>&lt;body&gt;</strong>: contiene todo el contenido visible para el usuario en el navegador.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Etiquetas principales de HTML</h2>
+        <p>Algunas de las etiquetas más utilizadas para construir la estructura básica de una página web:</p>
+        <ul>
+          <li><strong>&lt;head&gt;</strong>: contiene metadatos e información general del documento.</li>
+          <li><strong>&lt;body&gt;</strong>: contiene el contenido visible de la página.</li>
+          <li><strong>&lt;title&gt;</strong>: define el título de la pestaña del navegador.</li>
+          <li><strong>&lt;h1&gt; a &lt;h6&gt;</strong>: representan títulos y subtítulos organizados jerárquicamente.</li>
+          <li><strong>&lt;p&gt;</strong>: representa un párrafo.</li>
+          <li><strong>&lt;a&gt;</strong>: permite crear enlaces.</li>
+          <li><strong>&lt;img&gt;</strong>: permite insertar imágenes.</li>
+          <li><strong>&lt;div&gt;</strong>: representa una división o bloque genérico para organizar contenido.</li>
+          <li><strong>&lt;span&gt;</strong>: representa un contenedor en línea para pequeños fragmentos de texto.</li>
+          <li><strong>&lt;strong&gt;</strong>: indica que un texto tiene especial importancia.</li>
+          <li><strong>&lt;br&gt;</strong>: inserta un salto de línea.</li>
+          <li><strong>&lt;ul&gt; y &lt;ol&gt;</strong>: permiten crear listas desordenadas y ordenadas.</li>
+          <li><strong>&lt;li&gt;</strong>: representa un elemento dentro de una lista.</li>
+        </ul>
+
+        <h3>Ejemplos de uso</h3>
+
+        <h4>Títulos (h1 a h6)</h4>
+        <h1>Título de nivel 1</h1>
+        <h2>Título de nivel 2</h2>
+        <h3>Título de nivel 3</h3>
+        <h4>Título de nivel 4</h4>
+        <h5>Título de nivel 5</h5>
+        <h6>Título de nivel 6</h6>
+
+        <h4>Párrafo</h4>
+        <p>Este es un párrafo de ejemplo escrito con la etiqueta &lt;p&gt;.</p>
+
+        <h4>Enlace</h4>
+        <p>Visitá <a href="https://developer.mozilla.org/es/">MDN Web Docs</a> para consultar documentación oficial de HTML.</p>
+
+        <h4>Imagen</h4>
+        <img src="https://placehold.co/200x100" alt="Imagen de ejemplo de 200 por 100 píxeles" />
+
+        <h4>Lista desordenada</h4>
+        <ul>
+          <li>Elemento 1</li>
+          <li>Elemento 2</li>
+          <li>Elemento 3</li>
+        </ul>
+
+        <h4>Lista ordenada</h4>
+        <ol>
+          <li>Primer elemento</li>
+          <li>Segundo elemento</li>
+          <li>Tercer elemento</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Semántica en HTML</h2>
+        <p>Decimos que una etiqueta es <strong>semántica</strong> cuando su nombre describe el significado del contenido que contiene. El uso correcto de etiquetas semánticas mejora:</p>
+        <ul>
+          <li>la organización del documento;</li>
+          <li>la mantenibilidad del código;</li>
+          <li>la accesibilidad;</li>
+          <li>la interpretación del contenido por parte de navegadores y motores de búsqueda.</li>
+        </ul>
+        <p>Más adelante trabajaremos con etiquetas semánticas como:</p>
+        <ul>
+          <li><strong>&lt;header&gt;</strong></li>
+          <li><strong>&lt;main&gt;</strong></li>
+          <li><strong>&lt;section&gt;</strong></li>
+          <li><strong>&lt;article&gt;</strong></li>
+          <li><strong>&lt;nav&gt;</strong></li>
+          <li><strong>&lt;footer&gt;</strong></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Atributos en HTML</h2>
+        <p>Además de las etiquetas, HTML utiliza <strong>atributos</strong>. Los atributos agregan información adicional a una etiqueta y se escriben dentro de la etiqueta de apertura.</p>
+
+        <h3>Ejemplo: enlace con atributo href</h3>
+        <p>&lt;a href="https://www.ejemplo.com"&gt;Visitá este sitio&lt;/a&gt;</p>
+        <p>Resultado:</p>
+        <a href="https://www.ejemplo.com">Visitá este sitio</a>
+
+        <h3>Ejemplo: imagen con atributos src y alt</h3>
+        <p>&lt;img src="imagen.jpg" alt="Descripción de la imagen" /&gt;</p>
+        <p>Resultado:</p>
+        <img src="https://placehold.co/200x100" alt="Descripción de la imagen de ejemplo" />
+
+        <p>En el caso de la imagen:</p>
+        <ul>
+          <li><strong>src</strong>: indica la ubicación de la imagen.</li>
+          <li><strong>alt</strong>: proporciona una descripción alternativa de la imagen.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>DAW 2026 - Ingeniería en Sistemas Informáticos - UAI</p>
+    </footer>
+
+  </body>
+</html>
