@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 04 - Introducción a CSS</title>
+
+    <!-- CSS externo: vinculado con <link> desde un archivo separado -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- CSS interno: escrito directamente dentro de <style> en el <head> -->
+    <style>
+
+      /* =============================================
+         SELECTOR DE ETIQUETA
+         Aplica a todos los elementos <body>
+      ============================================= */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f4f4;
+        color: #333;
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background-color: #1e3a5f;
+        color: white;
+        padding: 20px 40px;
+      }
+
+      /* =============================================
+         SELECTOR DESCENDENTE
+         Aplica solo a <a> que estén dentro de <header>
+      ============================================= */
+      header a {
+        color: #90caf9;
+        text-decoration: none;
+        font-size: 0.9em;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 0 24px 60px;
+      }
+
+      section {
+        background-color: white;
+        border: 1px solid #dde3ea;
+        border-radius: 8px;
+        padding: 28px 32px;
+        margin-bottom: 32px;
+      }
+
+      /* =============================================
+         SELECTOR DE ETIQUETA
+         Aplica a todos los <h2>
+      ============================================= */
+      h2 {
+        color: #1e3a5f;
+        border-bottom: 3px solid #1976d2;
+        padding-bottom: 8px;
+        margin-top: 0;
+      }
+
+      h3 {
+        color: #444;
+        margin-top: 28px;
+      }
+
+      /* =============================================
+         SELECTOR DE CLASE
+         Aplica a elementos con class="caja-codigo"
+      ============================================= */
+      .caja-codigo {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        padding: 16px 20px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 0.9em;
+        line-height: 1.7;
+        margin: 12px 0;
+        overflow-x: auto;
+        white-space: pre;
+      }
+
+      /* =============================================
+         SELECTOR DE CLASE
+         Aplica a elementos con class="resultado"
+      ============================================= */
+      .resultado {
+        background-color: #f0fdf4;
+        border: 1px dashed #4caf50;
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 12px 0;
+      }
+
+      .etiq {
+        background-color: #e8edf2;
+        font-family: monospace;
+        font-size: 0.88em;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #c0392b;
+      }
+
+      /* Estilos para la demo de layout */
+      .demo-layout {
+        border: 2px solid #bbb;
+        border-radius: 6px;
+        overflow: hidden;
+        font-size: 0.95em;
+      }
+
+      .demo-header {
+        background-color: #1976d2;
+        color: white;
+        padding: 12px 16px;
+        text-align: center;
+      }
+
+      .demo-nav {
+        background-color: #388e3c;
+        color: white;
+        padding: 8px 16px;
+      }
+
+      .demo-main {
+        background-color: #f5f5f5;
+        padding: 16px;
+        min-height: 56px;
+      }
+
+      .demo-footer {
+        background-color: #616161;
+        color: white;
+        padding: 8px 16px;
+        text-align: center;
+        font-size: 0.85em;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 04 - DAW 2026</h1>
+      <h2>Introducción a CSS</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: ¿QUÉ ES CSS?
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es CSS?</h2>
+        <p><strong>CSS</strong> son las siglas de <em>Cascading Style Sheets</em> (Hojas de Estilo en Cascada). Es el lenguaje que define la presentación visual de un documento HTML.</p>
+        <ul>
+          <li><strong>HTML</strong>: estructura el contenido.</li>
+          <li><strong>CSS</strong>: define cómo se ve ese contenido.</li>
+          <li><strong>JavaScript</strong>: define cómo se comporta.</li>
+        </ul>
+        <div class="resultado">
+          <p>Esta página ya usa CSS. Sin él, el contenido se vería como texto negro sobre fondo blanco, sin márgenes ni tipografías personalizadas.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 2: FORMAS DE APLICAR CSS
+      ============================================================ -->
+      <section>
+        <h2>Formas de aplicar CSS</h2>
+
+        <h3>1. Inline (en línea)</h3>
+        <p>Se escribe en el atributo <span class="etiq">style</span> directamente sobre la etiqueta. Solo afecta a ese elemento.</p>
+        <div class="caja-codigo">&lt;p style="color: red; font-size: 20px;"&gt;Texto rojo y grande.&lt;/p&gt;</div>
+        <div class="resultado">
+          <p style="color: red; font-size: 20px;">Texto rojo y grande.</p>
+        </div>
+
+        <h3>2. Interno</h3>
+        <p>Se escribe dentro de <span class="etiq">&lt;style&gt;</span> en el <span class="etiq">&lt;head&gt;</span>. Afecta a toda la página.</p>
+        <div class="caja-codigo">&lt;head&gt;
+  &lt;style&gt;
+    h2 {
+      color: #1e3a5f;
+      border-bottom: 3px solid #1976d2;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</div>
+        <div class="resultado">
+          <p>Los títulos <span class="etiq">h2</span> de esta página están definidos con CSS interno.</p>
+        </div>
+
+        <h3>3. Externo</h3>
+        <p>Se escribe en un archivo <span class="etiq">.css</span> separado y se vincula con <span class="etiq">&lt;link&gt;</span>. Es la forma más recomendada.</p>
+        <div class="caja-codigo">&lt;head&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;</div>
+        <div class="resultado">
+          <p>Esta página tiene un archivo <span class="etiq">styles.css</span> vinculado. Los estilos de <span class="etiq">.destacado</span> y <span class="etiq">#aviso</span> vienen de ese archivo.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 3: SELECTORES
+      ============================================================ -->
+      <section>
+        <h2>Selectores CSS</h2>
+        <p>Un selector indica <strong>a qué elementos</strong> se aplicará una regla CSS. La estructura básica es:</p>
+        <div class="caja-codigo">selector {
+  propiedad: valor;
+}</div>
+
+        <h3>Selector universal</h3>
+        <p>Selecciona todos los elementos del documento.</p>
+        <div class="caja-codigo">* {
+  box-sizing: border-box;
+  margin: 0;
+}</div>
+
+        <h3>Selector de etiqueta</h3>
+        <p>Selecciona todos los elementos de una etiqueta determinada.</p>
+        <div class="caja-codigo">p {
+  font-size: 16px;
+  line-height: 1.5;
+}</div>
+        <div class="resultado">
+          <p>Todos los párrafos de esta página comparten el mismo estilo base definido con el selector <span class="etiq">p</span>.</p>
+        </div>
+
+        <h3>Selector descendente</h3>
+        <p>Selecciona elementos que estén <strong>dentro</strong> de otro elemento.</p>
+        <div class="caja-codigo">nav a {
+  color: white;
+  text-decoration: none;
+}</div>
+        <div class="resultado">
+          <nav style="background-color: #1e3a5f; padding: 10px 14px; border-radius: 4px;">
+            <a href="#" style="color: white; text-decoration: none; margin-right: 16px;">Inicio</a>
+            <a href="#" style="color: white; text-decoration: none; margin-right: 16px;">Nosotros</a>
+            <a href="#" style="color: white; text-decoration: none;">Contacto</a>
+          </nav>
+          <p style="font-size: 0.85em; color: #666; margin-top: 8px;">Solo los <span class="etiq">a</span> dentro del <span class="etiq">nav</span> tienen ese estilo.</p>
+        </div>
+
+        <h3>Selector de clase</h3>
+        <p>Se usa con un punto <span class="etiq">.</span> y aplica a todos los elementos que compartan esa clase. Definido en <span class="etiq">styles.css</span>.</p>
+        <div class="caja-codigo">/* CSS (en styles.css) */
+.destacado {
+  background-color: #fff9c4;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+&lt;!-- HTML --&gt;
+&lt;p class="destacado"&gt;Este párrafo es importante.&lt;/p&gt;</div>
+        <div class="resultado">
+          <p>Párrafo normal.</p>
+          <p class="destacado">Este párrafo tiene la clase <span class="etiq">destacado</span>.</p>
+          <p>Otro párrafo normal.</p>
+        </div>
+
+        <h3>Selector de id</h3>
+        <p>Se usa con <span class="etiq">#</span> y selecciona un único elemento con ese identificador. Definido en <span class="etiq">styles.css</span>.</p>
+        <div class="caja-codigo">/* CSS (en styles.css) */
+#aviso {
+  color: #b71c1c;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+&lt;!-- HTML --&gt;
+&lt;p id="aviso"&gt;Atención: esto es único.&lt;/p&gt;</div>
+        <div class="resultado">
+          <p id="aviso">Atención: esto es único.</p>
+          <p style="font-size: 0.85em; color: #666;">El id identifica a un solo elemento en toda la página.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 4: ESPECIFICIDAD
+      ============================================================ -->
+      <section>
+        <h2>Especificidad de selectores</h2>
+        <p>Cuando varias reglas CSS apuntan al mismo elemento, el navegador necesita decidir cuál prevalece. Lo hace usando un sistema de <strong>especificidad</strong>: cada tipo de selector tiene un "peso" diferente.</p>
+
+        <h3>Orden de peso (de menor a mayor)</h3>
+        <div class="caja-codigo">/* 1. Selector universal — peso más bajo */
+* { color: gray; }
+
+/* 2. Selector de etiqueta */
+p { color: blue; }
+
+/* 3. Selector de clase */
+.texto { color: green; }
+
+/* 4. Selector de id — peso más alto (sin !important) */
+#titulo { color: red; }</div>
+
+        <div class="resultado">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+            <thead>
+              <tr style="background-color: #1e3a5f; color: white;">
+                <th style="padding: 8px 12px; text-align: left;">Selector</th>
+                <th style="padding: 8px 12px; text-align: left;">Ejemplo</th>
+                <th style="padding: 8px 12px; text-align: left;">Peso aproximado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;">Universal</td>
+                <td style="padding: 8px 12px; font-family: monospace;">*</td>
+                <td style="padding: 8px 12px;">0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;">Etiqueta</td>
+                <td style="padding: 8px 12px; font-family: monospace;">p, h2, div</td>
+                <td style="padding: 8px 12px;">1</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;">Clase</td>
+                <td style="padding: 8px 12px; font-family: monospace;">.destacado</td>
+                <td style="padding: 8px 12px;">10</td>
+              </tr>
+              <tr style="background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;">ID</td>
+                <td style="padding: 8px 12px; font-family: monospace;">#aviso</td>
+                <td style="padding: 8px 12px;">100</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.85em; color: #666; margin-top: 10px;">Los valores son una simplificación para entender el concepto. Lo importante es el orden relativo entre ellos.</p>
+        </div>
+
+        <h3>Ejemplo de conflicto entre selectores</h3>
+        <p>El mismo párrafo tiene una clase y un id. ¿Cuál color gana?</p>
+        <div class="caja-codigo">/* Clase: peso 10 */
+.verde {
+  color: green;
+}
+
+/* ID: peso 100 → gana */
+#rojo {
+  color: red;
+}
+
+&lt;!-- HTML --&gt;
+&lt;p class="verde" id="rojo"&gt;¿De qué color soy?&lt;/p&gt;</div>
+        <div class="resultado">
+          <style>
+            .verde { color: green; }
+            #rojo { color: red; }
+          </style>
+          <p class="verde" id="rojo" style="font-size: 1.1em;">¿De qué color soy? — Soy rojo. Gana el id.</p>
+          <p style="font-size: 0.85em; color: #666;">El id tiene mayor especificidad que la clase, por eso <span class="etiq">color: red</span> prevalece.</p>
+        </div>
+
+        <h3>!important</h3>
+        <p><span class="etiq">!important</span> fuerza que una declaración prevalezca sobre cualquier otra, independientemente de la especificidad. Es una herramienta de último recurso: su uso excesivo hace el CSS muy difícil de mantener.</p>
+        <div class="caja-codigo">/* Sin !important: el id gana normalmente */
+#titulo { color: red; }
+.clase  { color: blue; }
+
+/* Con !important: la clase lo sobreescribe igual */
+.clase { color: blue !important; }</div>
+        <div class="resultado">
+          <style>
+            #titulo-demo { color: red; }
+            .forzado    { color: blue !important; }
+          </style>
+          <p id="titulo-demo" class="forzado" style="font-size: 1.1em; font-weight: bold;">Soy azul. !important gana al id.</p>
+          <p style="font-size: 0.85em; color: #666; margin-top: 6px;">
+            <strong>Regla práctica:</strong> evitá usar <span class="etiq">!important</span>. Si lo necesitás mucho, es una señal de que los selectores están mal organizados.
+          </p>
+        </div>
+        <p style="margin-top: 20px;">
+          Para profundizar en el tema podés consultar:
+          <a href="https://dev.to/lupitacode/especificidad-en-css-que-es-y-como-funciona-52k6" target="_blank" rel="noopener noreferrer">Especificidad en CSS: ¿qué es y cómo funciona? — dev.to</a>
+        </p>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 5: PROPIEDADES BÁSICAS
+      ============================================================ -->
+      <section>
+        <h2>Propiedades CSS básicas</h2>
+        <p>Una vez seleccionado el elemento, CSS permite modificar su apariencia mediante propiedades.</p>
+        <div class="caja-codigo">p {
+  color: white;                /* color del texto */
+  background-color: #1976d2;  /* color de fondo */
+  font-size: 18px;             /* tamaño de fuente */
+  font-family: Georgia, serif; /* tipografía */
+  text-align: center;          /* alineación */
+  margin: 16px 0;              /* margen externo */
+  padding: 12px 20px;          /* espacio interno */
+  border: 2px solid #0d47a1;  /* borde */
+}</div>
+        <div class="resultado">
+          <p style="color: white; background-color: #1976d2; font-size: 18px; font-family: Georgia, serif; text-align: center; margin: 0; padding: 12px 20px; border: 2px solid #0d47a1; border-radius: 4px;">
+            Este párrafo tiene varias propiedades CSS aplicadas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 6: LAYOUT
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es un layout?</h2>
+        <p>El <strong>layout</strong> es la distribución visual de los elementos en una página. CSS permite organizar bloques como el encabezado, la navegación, el contenido y el pie de página.</p>
+        <div class="resultado">
+          <div class="demo-layout">
+            <div class="demo-header">header — encabezado</div>
+            <div class="demo-nav">nav — navegación</div>
+            <div class="demo-main">main — contenido principal</div>
+            <div class="demo-footer">footer — pie de página</div>
+          </div>
+          <p style="font-size: 0.85em; color: #666; margin-top: 10px;">Cada bloque tiene su color, espaciado y tipografía definidos con CSS.</p>
+        </div>
+        <p>Más adelante trabajaremos con herramientas específicas de maquetación como <strong>Flexbox</strong>.</p>
+      </section>
+
+    </main>
+
+  </body>
+</html>

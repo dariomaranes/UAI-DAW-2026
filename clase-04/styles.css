@@ -1,0 +1,32 @@
+/* ============================================================
+   styles.css — Archivo de CSS externo
+   Se vincula al HTML con:
+   <link rel="stylesheet" href="styles.css" />
+
+   Ventajas del CSS externo:
+   - Un solo archivo puede aplicarse a muchas páginas.
+   - Los cambios de diseño se hacen en un único lugar.
+   - Separa la estructura (HTML) de la presentación (CSS).
+============================================================ */
+
+
+/* =============================================
+   SELECTOR DE CLASE
+   Aplica a cualquier elemento que tenga class="destacado"
+============================================= */
+.destacado {
+  background-color: #fff9c4;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+/* =============================================
+   SELECTOR DE ID
+   Aplica únicamente al elemento con id="aviso"
+============================================= */
+#aviso {
+  color: #b71c1c;
+  text-transform: uppercase;
+  font-weight: bold;
+}
