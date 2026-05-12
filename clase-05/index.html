@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 05 - Diseño Web Responsive</title>
+
+    <!-- CSS externo: demo de Mobile First con media queries -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- CSS interno: estilos base de la página y demos visuales -->
+    <style>
+
+      /* ── Base de la página ───────────────────────── */
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f4f4;
+        color: #333;
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background-color: #1e3a5f;
+        color: white;
+        padding: 20px 40px;
+      }
+
+      header a {
+        color: #90caf9;
+        text-decoration: none;
+        font-size: 0.9em;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 0 24px 60px;
+      }
+
+      section {
+        background-color: white;
+        border: 1px solid #dde3ea;
+        border-radius: 8px;
+        padding: 28px 32px;
+        margin-bottom: 32px;
+      }
+
+      h2 {
+        color: #1e3a5f;
+        border-bottom: 3px solid #1976d2;
+        padding-bottom: 8px;
+        margin-top: 0;
+      }
+
+      h3 {
+        color: #444;
+        margin-top: 28px;
+      }
+
+      h4 {
+        color: #444;
+        margin-top: 20px;
+        margin-bottom: 8px;
+      }
+
+      .caja-codigo {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        padding: 16px 20px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 0.9em;
+        line-height: 1.7;
+        margin: 12px 0;
+        overflow-x: auto;
+        white-space: pre;
+      }
+
+      .resultado {
+        background-color: #f0fdf4;
+        border: 1px dashed #4caf50;
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 12px 0;
+      }
+
+      .etiq {
+        background-color: #e8edf2;
+        font-family: monospace;
+        font-size: 0.88em;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #c0392b;
+      }
+
+      /* ── Demo del viewport ───────────────────────── */
+
+      .demo-dispositivos {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      .demo-dispositivo {
+        border: 2px solid #1976d2;
+        border-radius: 6px;
+        padding: 10px 14px;
+        text-align: center;
+        font-family: monospace;
+        font-size: 0.8em;
+        color: #1e3a5f;
+        background-color: #e8f0fb;
+        min-width: 110px;
+      }
+
+      .demo-dispositivo span {
+        display: block;
+        font-size: 1.5em;
+        margin-bottom: 4px;
+      }
+
+      /* ── Demo del Box Model visual ───────────────── */
+
+      /* Capa de margen */
+      .bm-margin {
+        background-color: #fff3cd;
+        border: 2px dashed #e6a817;
+        border-radius: 6px;
+        padding: 14px;
+        font-size: 0.78em;
+        font-family: monospace;
+        color: #856404;
+        text-align: center;
+      }
+
+      /* Capa de borde */
+      .bm-border {
+        background-color: #f8d7da;
+        border: 4px solid #b71c1c;
+        border-radius: 4px;
+        padding: 14px;
+        margin-top: 8px;
+        font-size: 0.78em;
+        font-family: monospace;
+        color: #b71c1c;
+        text-align: center;
+      }
+
+      /* Capa de padding */
+      .bm-padding {
+        background-color: #d4edda;
+        border: 2px dashed #2e7d32;
+        border-radius: 3px;
+        padding: 14px;
+        margin-top: 8px;
+        font-size: 0.78em;
+        font-family: monospace;
+        color: #1b5e20;
+        text-align: center;
+      }
+
+      /* Capa de contenido */
+      .bm-content {
+        background-color: #cce5ff;
+        border: 2px solid #004085;
+        border-radius: 3px;
+        padding: 12px;
+        margin-top: 8px;
+        font-size: 0.78em;
+        font-family: monospace;
+        color: #004085;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      /* ── Demo box-sizing ─────────────────────────── */
+
+      .demo-boxsizing {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      .caja-sin {
+        width: 200px;
+        padding: 20px;
+        border: 4px solid #b71c1c;
+        background-color: #f8d7da;
+        font-family: monospace;
+        font-size: 0.8em;
+        color: #b71c1c;
+        border-radius: 4px;
+      }
+
+      .caja-con {
+        width: 200px;
+        padding: 20px;
+        border: 4px solid #2e7d32;
+        background-color: #d4edda;
+        box-sizing: border-box;
+        font-family: monospace;
+        font-size: 0.8em;
+        color: #1b5e20;
+        border-radius: 4px;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 05 - DAW 2026</h1>
+      <h2>Diseño Web Responsive</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: ¿QUÉ ES EL RESPONSIVE DESIGN?
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es el Responsive Design?</h2>
+        <p>El <strong>Responsive Design</strong> o <strong>diseño web adaptable</strong> es una filosofía de diseño y desarrollo cuyo objetivo es lograr que una página web pueda visualizarse y utilizarse correctamente en distintos dispositivos.</p>
+        <p>Esto significa que una misma página debe poder reorganizar su contenido, redimensionar sus elementos y ajustar su presentación visual según el tamaño de pantalla disponible, <strong>sin necesidad de construir una versión distinta para cada dispositivo</strong>.</p>
+
+        <div class="resultado">
+          <div class="demo-dispositivos">
+            <div class="demo-dispositivo">
+              <span>📱</span>
+              Móvil<br>~360px
+            </div>
+            <div class="demo-dispositivo">
+              <span>📟</span>
+              Tablet<br>~768px
+            </div>
+            <div class="demo-dispositivo">
+              <span>💻</span>
+              Notebook<br>~1024px
+            </div>
+            <div class="demo-dispositivo">
+              <span>🖥</span>
+              Escritorio<br>~1440px
+            </div>
+          </div>
+          <p style="font-size: 0.85em; color: #555; margin-top: 10px; margin-bottom: 0;">La misma página web debe funcionar correctamente en todos estos dispositivos.</p>
+        </div>
+
+        <h3>¿Por qué es importante?</h3>
+        <p>Actualmente, gran parte de la navegación web ocurre desde dispositivos móviles. Diseñar solo para escritorio ya no es suficiente. Un diseño responsive permite:</p>
+        <ul>
+          <li>Mejorar la experiencia del usuario.</li>
+          <li>Facilitar la lectura y navegación en pantallas pequeñas.</li>
+          <li>Evitar problemas de desbordes, textos ilegibles o elementos mal posicionados.</li>
+          <li>Mantener una única versión del contenido.</li>
+          <li>Favorecer el posicionamiento SEO.</li>
+        </ul>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 2: VIEWPORT Y META TAG
+      ============================================================ -->
+      <section>
+        <h2>El viewport y la meta etiqueta</h2>
+        <p>El <strong>viewport</strong> es el área visible de la página en el navegador. Su tamaño varía según el dispositivo.</p>
+        <p>Para que el diseño responsive funcione correctamente, es necesario incluir esta meta etiqueta en el <span class="etiq">&lt;head&gt;</span> de todas las páginas:</p>
+
+        <div class="caja-codigo">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</div>
+
+        <div class="resultado">
+          <ul style="margin: 0; font-size: 0.9em;">
+            <li><span class="etiq">width=device-width</span>: el ancho del viewport es igual al ancho del dispositivo.</li>
+            <li><span class="etiq">initial-scale=1.0</span>: el zoom inicial es 1 (sin zoom aplicado).</li>
+          </ul>
+          <p style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 0;">Sin esta etiqueta, los navegadores móviles simulan un viewport de escritorio y el diseño responsive no funciona.</p>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 3: MEDIA QUERIES Y BREAKPOINTS
+      ============================================================ -->
+      <section>
+        <h2>Media Queries y Breakpoints</h2>
+        <p>Las <strong>media queries</strong> son reglas CSS que permiten aplicar estilos diferentes según las características del dispositivo o del área visible del navegador.</p>
+        <p>Un <strong>breakpoint</strong> es el punto de quiebre a partir del cual el diseño se ajusta para adaptarse a un determinado tamaño de pantalla.</p>
+
+        <h3>Sintaxis de una media query</h3>
+        <div class="caja-codigo">@media (condición) {
+  /* reglas CSS que se aplican solo si se cumple la condición */
+  selector {
+    propiedad: valor;
+  }
+}</div>
+
+        <h3>Condiciones más frecuentes</h3>
+        <div class="caja-codigo">/* Se aplica cuando el ancho es de al menos 768px */
+@media (min-width: 768px) { ... }
+
+/* Se aplica cuando el ancho es de como máximo 600px */
+@media (max-width: 600px) { ... }
+
+/* Se aplica cuando el ancho está entre 600px y 1024px */
+@media (min-width: 600px) and (max-width: 1024px) { ... }</div>
+
+        <h3>Ejemplo: cambiar el color de fondo según el ancho</h3>
+        <div class="caja-codigo">/* Pantallas pequeñas: fondo blanco */
+body {
+  background-color: white;
+}
+
+/* A partir de 768px: fondo gris claro */
+@media (min-width: 768px) {
+  body {
+    background-color: #f0f0f0;
+  }
+}</div>
+
+        <div class="resultado">
+          <p style="margin: 0; font-size: 0.9em;">En este ejemplo, el fondo será blanco en pantallas pequeñas, pero cambiará a gris claro cuando el ancho sea de al menos 768px.</p>
+        </div>
+
+        <h3>Breakpoints típicos</h3>
+        <div class="resultado">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+            <thead>
+              <tr style="background-color: #1e3a5f; color: white;">
+                <th style="padding: 8px 12px; text-align: left;">Dispositivo</th>
+                <th style="padding: 8px 12px; text-align: left;">Breakpoint aproximado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;">Móvil</td>
+                <td style="padding: 8px 12px; font-family: monospace;">hasta 600px</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;">Tablet</td>
+                <td style="padding: 8px 12px; font-family: monospace;">600px – 960px</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 12px;">Escritorio</td>
+                <td style="padding: 8px 12px; font-family: monospace;">960px en adelante</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 0;">Los valores exactos no son universales: dependen del diseño de cada proyecto.</p>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 4: BOX MODEL
+      ============================================================ -->
+      <section>
+        <h2>El Box Model (Modelo de Caja)</h2>
+        <p>Cuando un navegador representa un elemento HTML, lo trata como una <strong>caja rectangular</strong>. Esta idea se conoce como <strong>Box Model</strong> o <strong>modelo de caja</strong>.</p>
+        <p>Cada elemento ocupa un espacio compuesto por cuatro capas, de adentro hacia afuera:</p>
+
+        <ul>
+          <li><strong>content</strong>: el área donde se muestra el texto, la imagen o el contenido del elemento.</li>
+          <li><strong>padding</strong>: el espacio interno entre el contenido y el borde.</li>
+          <li><strong>border</strong>: el límite visible que rodea al padding y al contenido.</li>
+          <li><strong>margin</strong>: el espacio externo que separa el elemento de otros elementos.</li>
+        </ul>
+
+        <div class="caja-codigo">/* Representación esquemática */
+contenido → padding → borde → margen</div>
+
+        <h3>Visualización de las capas</h3>
+        <div class="resultado">
+          <div class="bm-margin">
+            margin — espacio externo
+            <div class="bm-border">
+              border — límite del elemento
+              <div class="bm-padding">
+                padding — espacio interno
+                <div class="bm-content">content — el contenido</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Propiedades CSS del Box Model</h3>
+        <div class="caja-codigo">div {
+  /* contenido */
+  width: 300px;
+  height: 100px;
+
+  /* padding: espacio interno */
+  padding: 20px;          /* todos los lados */
+  padding-top: 10px;      /* solo arriba */
+
+  /* border: borde */
+  border: 2px solid #333;
+  border-radius: 6px;     /* bordes redondeados */
+
+  /* margin: margen externo */
+  margin: 16px;           /* todos los lados */
+  margin: 16px auto;      /* arriba/abajo y centrado horizontal */
+}</div>
+
+        <h3>¿Cómo afecta al tamaño real?</h3>
+        <p>Un problema frecuente: si se asigna <span class="etiq">width: 200px</span> y luego se agrega padding y border, el elemento puede ocupar <strong>más espacio del esperado</strong>.</p>
+
+        <div class="caja-codigo">/* Sin box-sizing: el tamaño real es mayor al declarado */
+.caja {
+  width: 200px;
+  padding: 20px;    /* suma 40px (20px a cada lado) */
+  border: 4px solid; /* suma 8px  (4px a cada lado) */
+  /* ancho real = 200 + 40 + 8 = 248px */
+}</div>
+
+        <div class="resultado">
+          <div class="demo-boxsizing">
+            <div>
+              <p style="font-size: 0.8em; font-family: monospace; margin: 0 0 6px; color: #b71c1c;">Sin box-sizing: ancho real = 248px</p>
+              <div class="caja-sin">width: 200px<br>+ padding: 20px<br>+ border: 4px</div>
+            </div>
+            <div>
+              <p style="font-size: 0.8em; font-family: monospace; margin: 0 0 6px; color: #2e7d32;">Con box-sizing: border-box → ancho real = 200px</p>
+              <div class="caja-con">width: 200px<br>+ padding: 20px<br>+ border: 4px</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>La solución: box-sizing: border-box</h3>
+        <p>La propiedad <span class="etiq">box-sizing: border-box</span> hace que el padding y el border se incluyan dentro del ancho declarado. Es una práctica muy habitual aplicarla globalmente con el selector universal:</p>
+
+        <div class="caja-codigo">/* Buena práctica: aplicar globalmente */
+* {
+  box-sizing: border-box;
+}
+
+/* Ahora el ancho real es exactamente 200px */
+.caja {
+  width: 200px;
+  padding: 20px;
+  border: 4px solid #333;
+}</div>
+
+        <div class="resultado">
+          <p style="margin: 0; font-size: 0.9em;">Con <span class="etiq">box-sizing: border-box</span> el elemento siempre ocupará exactamente el ancho y alto que se le declara, sin importar el padding y border que tenga.</p>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 5: ENFOQUE MOBILE FIRST
+      ============================================================ -->
+      <section>
+        <h2>Enfoque Mobile First</h2>
+        <p>El <strong>Mobile First</strong> consiste en diseñar y desarrollar <strong>primero para pantallas pequeñas</strong>, y luego ampliar o adaptar progresivamente el diseño hacia pantallas más grandes.</p>
+
+        <h3>¿Por qué Mobile First?</h3>
+        <ul>
+          <li>Gran parte de la navegación web ocurre desde dispositivos móviles.</li>
+          <li>Obliga a priorizar el contenido más importante.</li>
+          <li>Favorece interfaces más limpias y claras.</li>
+          <li>Permite construir escalabilidad visual de forma progresiva.</li>
+        </ul>
+
+        <h3>Desktop First vs Mobile First</h3>
+        <div class="resultado">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+            <thead>
+              <tr style="background-color: #1e3a5f; color: white;">
+                <th style="padding: 8px 12px; text-align: left;">Desktop First</th>
+                <th style="padding: 8px 12px; text-align: left;">Mobile First</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;">Se diseña para escritorio primero</td>
+                <td style="padding: 8px 12px;">Se diseña para móvil primero</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;">Se usa <span class="etiq">max-width</span> en las media queries</td>
+                <td style="padding: 8px 12px;">Se usa <span class="etiq">min-width</span> en las media queries</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 12px;">Se agregan estilos para achicar</td>
+                <td style="padding: 8px 12px;">Se agregan estilos para agrandar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Código Mobile First</h3>
+        <p>Los estilos base se escriben para móviles. Las media queries con <span class="etiq">min-width</span> agregan estilos para pantallas más grandes.</p>
+
+        <div class="caja-codigo">/* BASE: estilos para móvil (sin media query) */
+.contenedor {
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* TABLET: a partir de 600px */
+@media (min-width: 600px) {
+  .contenedor {
+    flex-direction: row;
+    padding: 24px;
+  }
+}
+
+/* ESCRITORIO: a partir de 960px */
+@media (min-width: 960px) {
+  .contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+}</div>
+
+        <h3>Demo — Tarjetas responsive (definido en styles.css)</h3>
+        <p>Reducí el ancho del navegador para ver cómo las tarjetas se reorganizan: una columna en móvil, dos en tablet y tres en escritorio.</p>
+
+        <div class="caja-codigo">/* styles.css — Mobile First */
+
+/* Base (móvil): una columna */
+.tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tablet: dos columnas */
+@media (min-width: 600px) {
+  .tarjetas { flex-direction: row; flex-wrap: wrap; }
+  .tarjeta-item { flex: 1 1 calc(50% - 12px); }
+}
+
+/* Escritorio: tres columnas */
+@media (min-width: 960px) {
+  .tarjeta-item { flex: 1 1 calc(33.333% - 12px); }
+}</div>
+
+        <div class="resultado">
+          <ul class="tarjetas">
+            <li class="tarjeta-item">
+              <h4>Tarjeta 1</h4>
+              <p>Contenido de la primera tarjeta.</p>
+            </li>
+            <li class="tarjeta-item">
+              <h4>Tarjeta 2</h4>
+              <p>Contenido de la segunda tarjeta.</p>
+            </li>
+            <li class="tarjeta-item">
+              <h4>Tarjeta 3</h4>
+              <p>Contenido de la tercera tarjeta.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 6: RESPONSIVE DESIGN Y EXPERIENCIA DE USUARIO
+      ============================================================ -->
+      <section>
+        <h2>Responsive Design y experiencia de usuario</h2>
+        <p>El diseño responsive no busca que la página se vea <em>exactamente igual</em> en todos los dispositivos, sino que conserve siempre:</p>
+        <ul>
+          <li><strong>Funcionalidad</strong>: el usuario puede realizar las mismas acciones importantes.</li>
+          <li><strong>Legibilidad</strong>: el texto es cómodo de leer sin hacer zoom.</li>
+          <li><strong>Orden visual</strong>: los elementos están bien distribuidos y jerarquizados.</li>
+          <li><strong>Facilidad de uso</strong>: la navegación es sencilla independientemente del dispositivo.</li>
+        </ul>
+
+        <h3>Relación entre los conceptos</h3>
+        <div class="resultado">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+            <thead>
+              <tr style="background-color: #1e3a5f; color: white;">
+                <th style="padding: 8px 12px; text-align: left;">Tecnología / Concepto</th>
+                <th style="padding: 8px 12px; text-align: left;">Rol en el responsive design</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;"><strong>HTML</strong></td>
+                <td style="padding: 8px 12px;">Aporta la estructura del contenido</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;"><strong>CSS</strong></td>
+                <td style="padding: 8px 12px;">Define la presentación visual</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 8px 12px;"><strong>Layout</strong></td>
+                <td style="padding: 8px 12px;">Organiza la distribución de los bloques</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+                <td style="padding: 8px 12px;"><strong>Media queries</strong></td>
+                <td style="padding: 8px 12px;">Adaptan la distribución según el dispositivo</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 12px;"><strong>Box Model</strong></td>
+                <td style="padding: 8px 12px;">Controla con precisión el espacio de cada elemento</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 7: RESUMEN
+      ============================================================ -->
+      <section>
+        <h2>Resumen de la clase</h2>
+        <p>Durante esta clase trabajamos tres conceptos fundamentales para el diseño web responsive:</p>
+
+        <h3>1. Media queries / Breakpoints</h3>
+        <div class="caja-codigo">@media (min-width: 768px) {
+  .contenedor {
+    flex-direction: row;
+  }
+}</div>
+        <p>Permiten modificar estilos CSS según el ancho del dispositivo.</p>
+
+        <h3>2. Box Model</h3>
+        <div class="caja-codigo">/* Las cuatro capas de todo elemento HTML */
+contenido → padding → border → margin
+
+/* Buena práctica: evitar cálculos inesperados de ancho */
+* {
+  box-sizing: border-box;
+}</div>
+        <p>Todo elemento HTML es una caja rectangular con cuatro áreas: contenido, padding, border y margin.</p>
+
+        <h3>3. Mobile First</h3>
+        <div class="caja-codigo">/* Primero: estilos base para móvil */
+.elemento { font-size: 14px; }
+
+/* Después: se amplía para pantallas mayores */
+@media (min-width: 768px) {
+  .elemento { font-size: 16px; }
+}</div>
+        <p>Diseñar primero para pantallas pequeñas y escalar progresivamente hacia dispositivos más grandes.</p>
+      </section>
+
+    </main>
+
+  </body>
+</html>

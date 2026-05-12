@@ -1,0 +1,85 @@
+/* ============================================================
+   styles.css — Clase 05: Diseño Web Responsive
+   Demostración de Mobile First con media queries
+   Se vincula al HTML con:
+   <link rel="stylesheet" href="styles.css" />
+============================================================ */
+
+
+/* =============================================
+   DEMO BOX MODEL
+   Muestra visualmente las capas del modelo de caja
+   usando bordes coloreados y padding progresivo
+============================================= */
+.box-model-demo {
+  /* margen: espacio externo — capa más externa */
+  margin: 20px auto;
+  /* borde: límite del elemento */
+  border: 4px solid #1e3a5f;
+  /* padding: espacio interno entre borde y contenido */
+  padding: 24px;
+  /* ancho máximo del contenedor */
+  max-width: 320px;
+  border-radius: 6px;
+  background-color: #e8f0fb;
+  text-align: center;
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #1e3a5f;
+}
+
+
+/* =============================================
+   DEMO MOBILE FIRST — tarjetas responsive
+   Enfoque Mobile First:
+   1. Los estilos base son para móviles (una columna).
+   2. Los media queries amplían el diseño en pantallas mayores.
+============================================= */
+
+/* Base (móvil): una sola columna */
+.tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+.tarjeta-item {
+  background-color: #f0f4f9;
+  border: 1px solid #c5d5e8;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.tarjeta-item h4 {
+  margin: 0 0 6px;
+  color: #1e3a5f;
+  font-size: 0.95em;
+}
+
+.tarjeta-item p {
+  margin: 0;
+  font-size: 0.85em;
+  color: #555;
+}
+
+/* Tablet: dos columnas */
+@media (min-width: 600px) {
+  .tarjetas {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tarjeta-item {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+/* Escritorio: tres columnas */
+@media (min-width: 960px) {
+  .tarjeta-item {
+    flex: 1 1 calc(33.333% - 12px);
+  }
+}
