@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 06 - Flexbox</title>
+
+    <!-- Todo el CSS est\u00e1 en styles.css -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 06 - DAW 2026</h1>
+      <h2>Flexbox — Flexible Box Layout</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: ¿QUÉ ES FLEXBOX Y POR QUÉ SURGE?
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es Flexbox?</h2>
+        <p><strong>Flexbox</strong> (Flexible Box Layout) es un modelo de layout de CSS diseñado para facilitar la organización, alineación y distribución de elementos dentro de un contenedor.</p>
+        <p>Antes de Flexbox, tareas como centrar elementos o distribuir bloques con espacios uniformes requerían técnicas complejas y poco intuitivas. Flexbox viene a resolver eso de forma simple y expresiva.</p>
+
+        <h3>¿Para qué sirve?</h3>
+        <ul>
+          <li>Distribuir el espacio disponible entre los elementos.</li>
+          <li>Alinear elementos horizontal o verticalmente.</li>
+          <li>Reorganizar el contenido con mayor facilidad.</li>
+          <li>Organizar menús, tarjetas, encabezados y barras de navegación.</li>
+          <li>Construir interfaces más adaptables y responsivas.</li>
+        </ul>
+
+        <h3>Modelo unidimensional</h3>
+        <p>Flexbox trabaja sobre <strong>una sola dimensión a la vez</strong>: o bien en una <strong>fila</strong>, o bien en una <strong>columna</strong>. Esto lo hace ideal para componentes lineales de interfaz.</p>
+        <div class="resultado">
+          <p class="texto-demo"><strong>Nota:</strong> para layouts de dos dimensiones simultáneas (filas <em>y</em> columnas a la vez) se usa <strong>CSS Grid</strong>.</p>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 2: CONTENEDOR FLEX — display: flex
+      ============================================================ -->
+      <section>
+        <h2>Contenedor flex e ítems flex</h2>
+        <p>Para activar Flexbox se aplica <span class="etiq">display: flex</span> al elemento padre, que se convierte en el <strong>contenedor flex</strong>. Sus hijos directos pasan a ser automáticamente <strong>ítems flex</strong>.</p>
+
+        <div class="caja-codigo">/* CSS */
+.contenedor {
+  display: flex;
+}
+
+&lt;!-- HTML --&gt;
+&lt;div class="contenedor"&gt;
+  &lt;div&gt;Elemento 1&lt;/div&gt;
+  &lt;div&gt;Elemento 2&lt;/div&gt;
+  &lt;div&gt;Elemento 3&lt;/div&gt;
+&lt;/div&gt;</div>
+
+        <h3>Sin display: flex</h3>
+        <p>Cada <span class="etiq">div</span> es un elemento de bloque: ocupa su propia línea.</p>
+        <div class="resultado">
+          <div class="flex-demo">
+            <div class="flex-item sin-flex-item">Elemento 1</div>
+            <div class="flex-item sin-flex-item">Elemento 2</div>
+            <div class="flex-item">Elemento 3</div>
+          </div>
+        </div>
+
+        <h3>Con display: flex</h3>
+        <p>Los ítems se colocan en fila por defecto, uno al lado del otro.</p>
+        <div class="resultado">
+          <div class="flex-demo gap-8">
+            <div class="flex-item">Elemento 1</div>
+            <div class="flex-item">Elemento 2</div>
+            <div class="flex-item">Elemento 3</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 3: LOS DOS EJES
+      ============================================================ -->
+      <section>
+        <h2>Los dos ejes de Flexbox</h2>
+        <p>Flexbox siempre trabaja con dos ejes perpendiculares entre sí:</p>
+        <ul>
+          <li><strong>Eje principal</strong>: la dirección en que se distribuyen los ítems (definida por <span class="etiq">flex-direction</span>).</li>
+          <li><strong>Eje cruzado</strong>: perpendicular al eje principal.</li>
+        </ul>
+        <p>Comprender esta relación es clave, porque <span class="etiq">justify-content</span> actúa sobre el <strong>eje principal</strong> y <span class="etiq">align-items</span> actúa sobre el <strong>eje cruzado</strong>.</p>
+
+        <div class="resultado">
+          <table class="tabla-demo">
+            <thead>
+              <tr>
+                <th>flex-direction</th>
+                <th>Eje principal</th>
+                <th>Eje cruzado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">row (default)</td>
+                <td>→ horizontal</td>
+                <td>↕ vertical</td>
+              </tr>
+              <tr class="fila-alt">
+                <td class="mono">row-reverse</td>
+                <td>← horizontal</td>
+                <td>↕ vertical</td>
+              </tr>
+              <tr>
+                <td class="mono">column</td>
+                <td>↓ vertical</td>
+                <td>↔ horizontal</td>
+              </tr>
+              <tr class="fila-alt">
+                <td class="mono">column-reverse</td>
+                <td>↑ vertical</td>
+                <td>↔ horizontal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 4: flex-direction
+      ============================================================ -->
+      <section>
+        <h2>flex-direction</h2>
+        <p>Define la dirección del eje principal, es decir, <strong>cómo se ordenan los ítems</strong> dentro del contenedor.</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  flex-direction: row; /* row | row-reverse | column | column-reverse */
+}</div>
+
+        <h3>row <span class="subtitulo-default">(valor por defecto)</span></h3>
+        <p>Los ítems se colocan de izquierda a derecha.</p>
+        <div class="resultado">
+          <p class="demo-label">flex-direction: row</p>
+          <div class="flex-demo fd-row">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>row-reverse</h3>
+        <p>Los ítems se colocan de derecha a izquierda.</p>
+        <div class="resultado">
+          <p class="demo-label">flex-direction: row-reverse</p>
+          <div class="flex-demo fd-row-reverse">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>column</h3>
+        <p>Los ítems se colocan de arriba hacia abajo.</p>
+        <div class="resultado">
+          <p class="demo-label">flex-direction: column</p>
+          <div class="flex-demo fd-column">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>column-reverse</h3>
+        <p>Los ítems se colocan de abajo hacia arriba.</p>
+        <div class="resultado">
+          <p class="demo-label">flex-direction: column-reverse</p>
+          <div class="flex-demo fd-col-reverse">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 5: justify-content
+      ============================================================ -->
+      <section>
+        <h2>justify-content</h2>
+        <p>Alinea y distribuye los ítems a lo largo del <strong>eje principal</strong>.</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  justify-content: center; /* flex-start | center | flex-end | space-between | space-around | space-evenly */
+}</div>
+
+        <h3>flex-start <span class="subtitulo-default">(valor por defecto)</span></h3>
+        <p>Los ítems se agrupan al inicio del eje principal.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: flex-start</p>
+          <div class="flex-demo jc-flex-start">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>center</h3>
+        <p>Los ítems se agrupan en el centro.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: center</p>
+          <div class="flex-demo jc-center">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>flex-end</h3>
+        <p>Los ítems se agrupan al final del eje principal.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: flex-end</p>
+          <div class="flex-demo jc-flex-end">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>space-between</h3>
+        <p>El primer y último ítem quedan pegados a los bordes. El espacio se reparte entre los del medio.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: space-between</p>
+          <div class="flex-demo jc-space-between">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>space-around</h3>
+        <p>Cada ítem tiene el mismo espacio a sus lados. Los espacios en los extremos son la mitad de los intermedios.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: space-around</p>
+          <div class="flex-demo jc-space-around">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>space-evenly</h3>
+        <p>El espacio entre todos los ítems (incluidos los extremos) es exactamente igual.</p>
+        <div class="resultado">
+          <p class="demo-label">justify-content: space-evenly</p>
+          <div class="flex-demo jc-space-evenly">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 6: align-items
+      ============================================================ -->
+      <section>
+        <h2>align-items</h2>
+        <p>Alinea los ítems a lo largo del <strong>eje cruzado</strong>. Para notar la diferencia visualmente, el contenedor necesita más altura que los ítems.</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  align-items: center; /* stretch | flex-start | center | flex-end */
+}</div>
+
+        <h3>stretch <span class="subtitulo-default">(valor por defecto)</span></h3>
+        <p>Los ítems se estiran para ocupar toda la altura del contenedor.</p>
+        <div class="resultado">
+          <p class="demo-label">align-items: stretch</p>
+          <div class="flex-demo flex-demo-alto ai-stretch">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>flex-start</h3>
+        <p>Los ítems se alinean al inicio del eje cruzado (arriba, cuando la dirección es row).</p>
+        <div class="resultado">
+          <p class="demo-label">align-items: flex-start</p>
+          <div class="flex-demo flex-demo-alto ai-flex-start">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>center</h3>
+        <p>Los ítems se centran en el eje cruzado.</p>
+        <div class="resultado">
+          <p class="demo-label">align-items: center</p>
+          <div class="flex-demo flex-demo-alto ai-center">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>flex-end</h3>
+        <p>Los ítems se alinean al final del eje cruzado (abajo, cuando la dirección es row).</p>
+        <div class="resultado">
+          <p class="demo-label">align-items: flex-end</p>
+          <div class="flex-demo flex-demo-alto ai-flex-end">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 7: gap
+      ============================================================ -->
+      <section>
+        <h2>gap</h2>
+        <p>Define el espacio entre los ítems flex, sin necesidad de usar márgenes en cada elemento.</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  gap: 20px;
+}</div>
+
+        <h3>Sin gap</h3>
+        <div class="resultado">
+          <p class="demo-label">sin gap</p>
+          <div class="flex-demo gap-ninguno">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>gap: 8px</h3>
+        <div class="resultado">
+          <p class="demo-label">gap: 8px</p>
+          <div class="flex-demo gap-8">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+
+        <h3>gap: 24px</h3>
+        <div class="resultado">
+          <p class="demo-label">gap: 24px</p>
+          <div class="flex-demo gap-24">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 8: EJEMPLO COMPLETO
+      ============================================================ -->
+      <section>
+        <h2>Ejemplo completo</h2>
+        <p>Combinando todas las propiedades aprendidas:</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}</div>
+
+        <div class="resultado">
+          <p class="demo-label">display:flex + justify-content:space-between + align-items:center + gap:16px</p>
+          <div class="flex-demo flex-demo-completo ejemplo-completo">
+            <div class="flex-item">Inicio</div>
+            <div class="flex-item">Nosotros</div>
+            <div class="flex-item">Servicios</div>
+            <div class="flex-item">Contacto</div>
+          </div>
+        </div>
+
+        <h3>Componentes reales — definidos en styles.css</h3>
+        <p>El archivo <span class="etiq">styles.css</span> de esta clase tiene dos componentes construidos con Flexbox.</p>
+
+        <h4>Barra de navegación</h4>
+        <div class="caja-codigo">/* styles.css */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e3a5f;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}</div>
+        <div class="resultado">
+          <nav class="navbar">
+            <span class="navbar-logo">MiSitio</span>
+            <ul class="navbar-links">
+              <li><a href="#">Inicio</a></li>
+              <li><a href="#">Nosotros</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <h4>Galería de tarjetas</h4>
+        <div class="caja-codigo">/* styles.css */
+.galeria {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap; /* permite que las tarjetas pasen a la siguiente línea */
+}
+
+.tarjeta {
+  flex: 1;         /* cada tarjeta crece para ocupar el espacio disponible */
+  min-width: 140px;
+  border-radius: 8px;
+  padding: 20px 16px;
+}</div>
+        <div class="resultado">
+          <div class="galeria">
+            <div class="tarjeta">
+              <h4>Tarjeta 1</h4>
+              <p>Descripción breve del elemento.</p>
+            </div>
+            <div class="tarjeta">
+              <h4>Tarjeta 2</h4>
+              <p>Descripción breve del elemento.</p>
+            </div>
+            <div class="tarjeta">
+              <h4>Tarjeta 3</h4>
+              <p>Descripción breve del elemento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 9: FLEXBOX Y RESPONSIVE DESIGN
+      ============================================================ -->
+      <section>
+        <h2>Flexbox y Responsive Design</h2>
+        <p>Flexbox se complementa muy bien con <strong>media queries</strong> para adaptar el layout según el tamaño de la pantalla.</p>
+        <p>Un caso típico: mostrar elementos en fila en pantallas grandes y en columna en pantallas pequeñas.</p>
+
+        <div class="caja-codigo">/* Por defecto: fila (pantallas grandes) */
+.contenedor {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+/* Pantallas pequeñas: columna */
+@media (max-width: 768px) {
+  .contenedor {
+    flex-direction: column;
+  }
+}</div>
+
+        <div class="resultado">
+          <p class="texto-demo"><strong>Probalo:</strong> reducí el ancho del navegador por debajo de 600px para ver cómo las tarjetas de la sección anterior cambian su disposición (eso está definido en <span class="etiq">styles.css</span> con un media query).</p>
+        </div>
+
+        <h3>Centrar contenido vertical y horizontalmente</h3>
+        <p>Uno de los casos más frecuentes: centrar un elemento en ambos ejes a la vez.</p>
+
+        <div class="caja-codigo">.centrado {
+  display: flex;
+  justify-content: center; /* centra en el eje principal */
+  align-items: center;     /* centra en el eje cruzado  */
+  height: 200px;
+}</div>
+        <div class="resultado">
+          <div class="flex-demo flex-demo-centrado centrado-total">
+            <div class="flex-item flex-item-grande">¡Estoy centrado!</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 10: flex-wrap
+      ============================================================ -->
+      <section>
+        <h2>flex-wrap</h2>
+        <p>Por defecto, los ítems de un contenedor flex intentan caber <strong>todos en una sola línea</strong>, reduciéndose si es necesario. Con <span class="etiq">flex-wrap</span> controlamos si pueden pasar a la siguiente línea cuando no caben.</p>
+
+        <div class="caja-codigo">.contenedor {
+  display: flex;
+  flex-wrap: nowrap;       /* valor por defecto: sin salto de línea  */
+  flex-wrap: wrap;         /* los ítems que no caben van a la línea siguiente */
+  flex-wrap: wrap-reverse; /* ídem pero en dirección inversa */
+}</div>
+
+        <h3>nowrap <span class="subtitulo-default">(valor por defecto)</span></h3>
+        <div class="resultado">
+          <p class="demo-label">flex-wrap: nowrap — todos en una fila, se comprimen</p>
+          <div class="flex-demo fw-nowrap">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+            <div class="flex-item">4</div>
+            <div class="flex-item">5</div>
+            <div class="flex-item">6</div>
+            <div class="flex-item">7</div>
+            <div class="flex-item">8</div>
+          </div>
+        </div>
+
+        <h3>wrap</h3>
+        <div class="resultado">
+          <p class="demo-label">flex-wrap: wrap — los ítems que no caben saltan a la siguiente fila</p>
+          <div class="flex-demo fw-wrap">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+            <div class="flex-item">4</div>
+            <div class="flex-item">5</div>
+            <div class="flex-item">6</div>
+            <div class="flex-item">7</div>
+            <div class="flex-item">8</div>
+          </div>
+        </div>
+
+        <h3>wrap-reverse</h3>
+        <div class="resultado">
+          <p class="demo-label">flex-wrap: wrap-reverse — igual que wrap pero las filas se apilan al revés</p>
+          <div class="flex-demo fw-wrap-reverse">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+            <div class="flex-item">4</div>
+            <div class="flex-item">5</div>
+            <div class="flex-item">6</div>
+            <div class="flex-item">7</div>
+            <div class="flex-item">8</div>
+          </div>
+        </div>
+
+        <p class="nota">Tip: <span class="etiq">flex-wrap: wrap</span> combinado con <span class="etiq">flex: 1</span> en los ítems crea layouts de columnas que se adaptan solos al espacio disponible sin necesidad de media queries.</p>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 11: flex-shrink
+      ============================================================ -->
+      <section>
+        <h2>flex-shrink</h2>
+        <p>Cuando los ítems <strong>no caben</strong> en el contenedor y <span class="etiq">flex-wrap</span> es <span class="etiq">nowrap</span>, Flexbox los <strong>reduce</strong>. La propiedad <span class="etiq">flex-shrink</span> controla <em>cuánto</em> puede reducirse cada ítem.</p>
+        <ul>
+          <li><span class="etiq">flex-shrink: 1</span> — valor por defecto: el ítem puede reducirse proporcionalmente.</li>
+          <li><span class="etiq">flex-shrink: 0</span> — el ítem <strong>no se reduce</strong>, mantiene su tamaño aunque los demás se achiquen.</li>
+          <li><span class="etiq">flex-shrink: 3</span> — el ítem se reduce tres veces más rápido que los que tienen valor 1.</li>
+        </ul>
+
+        <div class="caja-codigo">.item-a { flex-shrink: 1; }  /* valor por defecto */
+.item-b { flex-shrink: 0; }  /* no se reduce nunca */
+.item-c { flex-shrink: 3; }  /* se reduce más rápido que los demás */</div>
+
+        <h3>flex-shrink: 1 <span class="subtitulo-default">(todos iguales — valor por defecto)</span></h3>
+        <div class="resultado">
+          <p class="demo-label">Todos los ítems se reducen por igual cuando el espacio es insuficiente</p>
+          <div class="flex-demo fw-nowrap">
+            <div class="flex-item flex-item-base">Elemento 1</div>
+            <div class="flex-item flex-item-base">Elemento 2</div>
+            <div class="flex-item flex-item-base">Elemento 3</div>
+            <div class="flex-item flex-item-base">Elemento 4</div>
+          </div>
+        </div>
+
+        <h3>flex-shrink: 0 — el ítem no se reduce</h3>
+        <div class="resultado">
+          <p class="demo-label">El ítem 2 tiene <span class="etiq">flex-shrink: 0</span> → mantiene su tamaño, los demás ceden el espacio</p>
+          <div class="flex-demo fw-nowrap">
+            <div class="flex-item flex-item-base">Elemento 1</div>
+            <div class="flex-item flex-item-base fs-cero">No me achico</div>
+            <div class="flex-item flex-item-base">Elemento 3</div>
+            <div class="flex-item flex-item-base">Elemento 4</div>
+          </div>
+        </div>
+
+        <h3>flex-shrink: 3 — se reduce más que los demás</h3>
+        <div class="resultado">
+          <p class="demo-label">El ítem 3 tiene <span class="etiq">flex-shrink: 3</span> → se achica tres veces más que el resto</p>
+          <div class="flex-demo fw-nowrap">
+            <div class="flex-item flex-item-base">Elemento 1</div>
+            <div class="flex-item flex-item-base">Elemento 2</div>
+            <div class="flex-item flex-item-base fs-tres">Me achico más</div>
+            <div class="flex-item flex-item-base">Elemento 4</div>
+          </div>
+        </div>
+
+        <p class="nota">Nota: <span class="etiq">flex-shrink</span> solo tiene efecto cuando <span class="etiq">flex-wrap</span> es <span class="etiq">nowrap</span> y el contenido supera el ancho del contenedor.</p>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 12: ¿CUÁNDO USAR FLEXBOX?
+      ============================================================ -->
+      <section>
+        <h2>¿Cuándo conviene usar Flexbox?</h2>
+        <p>Flexbox es especialmente útil cuando necesitamos:</p>
+        <ul>
+          <li>Alinear elementos en una fila o en una columna.</li>
+          <li>Distribuir espacio entre bloques.</li>
+          <li>Centrar contenido.</li>
+          <li>Organizar menús, tarjetas, encabezados o barras de navegación.</li>
+          <li>Construir componentes de interfaz que deban adaptarse con facilidad.</li>
+        </ul>
+
+        <h3>Resumen de propiedades</h3>
+        <div class="resultado">
+          <table class="tabla-demo">
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Se aplica a</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">display: flex</td>
+                <td>contenedor</td>
+                <td>Activa Flexbox en el contenedor</td>
+              </tr>
+              <tr class="fila-alt">
+                <td class="mono">flex-direction</td>
+                <td>contenedor</td>
+                <td>Define la dirección del eje principal</td>
+              </tr>
+              <tr>
+                <td class="mono">justify-content</td>
+                <td>contenedor</td>
+                <td>Alineación en el eje principal</td>
+              </tr>
+              <tr class="fila-alt">
+                <td class="mono">align-items</td>
+                <td>contenedor</td>
+                <td>Alineación en el eje cruzado</td>
+              </tr>
+              <tr>
+                <td class="mono">gap</td>
+                <td>contenedor</td>
+                <td>Espacio entre ítems</td>
+              </tr>
+              <tr class="fila-alt">
+                <td class="mono">flex-wrap</td>
+                <td>contenedor</td>
+                <td>Permite que los ítems salten a la siguiente línea</td>
+              </tr>
+              <tr>
+                <td class="mono">flex-shrink</td>
+                <td>ítem</td>
+                <td>Controla cuánto se reduce un ítem cuando no hay espacio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </body>
+</html>

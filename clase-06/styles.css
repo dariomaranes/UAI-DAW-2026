@@ -1,0 +1,372 @@
+/* ============================================================
+   styles.css — Clase 06: Flexbox
+   Todo el CSS de la clase está aquí: base, componentes y demos.
+   Se vincula al HTML con:
+   <link rel="stylesheet" href="styles.css" />
+============================================================ */
+
+
+/* =============================================
+   BASE DE LA PÁGINA
+============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f4f4;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 20px 40px;
+}
+
+header a {
+  color: #90caf9;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+main {
+  max-width: 860px;
+  margin: 40px auto;
+  padding: 0 24px 60px;
+}
+
+section {
+  background-color: white;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+}
+
+h2 {
+  color: #1e3a5f;
+  border-bottom: 3px solid #1976d2;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+h3 {
+  color: #444;
+  margin-top: 28px;
+}
+
+h4 {
+  color: #444;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+
+/* =============================================
+   COMPONENTES REUTILIZABLES
+============================================= */
+
+.caja-codigo {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9em;
+  line-height: 1.7;
+  margin: 12px 0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.resultado {
+  background-color: #f0fdf4;
+  border: 1px dashed #4caf50;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+
+.etiq {
+  background-color: #e8edf2;
+  font-family: monospace;
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #c0392b;
+}
+
+
+/* =============================================
+   TABLA GENÉRICA DE DEMOS
+============================================= */
+
+.tabla-demo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.tabla-demo thead tr {
+  background-color: #1e3a5f;
+  color: white;
+}
+
+.tabla-demo th {
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.tabla-demo td {
+  padding: 8px 12px;
+}
+
+.tabla-demo tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla-demo tbody tr.fila-alt {
+  background-color: #f9f9f9;
+}
+
+.tabla-demo td.mono {
+  font-family: monospace;
+}
+
+
+/* =============================================
+   TEXTOS AUXILIARES DE DEMOS
+============================================= */
+
+.nota {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.texto-demo {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+
+/* =============================================
+   DEMOS VISUALES DE FLEXBOX
+============================================= */
+
+/* Contenedor de demo — el recuadro azul punteado */
+.flex-demo {
+  border: 2px dashed #1976d2;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #e8f0fb;
+  margin-bottom: 8px;
+}
+
+/* Contenedor con altura fija para demos de align-items */
+.flex-demo-alto {
+  min-height: 120px;
+}
+
+/* Ítems de demo con colores diferenciados */
+.flex-item {
+  background-color: #1565c0;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85em;
+  text-align: center;
+  min-width: 60px;
+}
+
+.flex-item:nth-child(2) { background-color: #2e7d32; }
+.flex-item:nth-child(3) { background-color: #e65100; }
+.flex-item:nth-child(4) { background-color: #6a1b9a; }
+
+/* Ítem grande para la demo de centrado */
+.flex-item-grande {
+  padding: 14px 28px;
+  font-size: 1em;
+}
+
+/* Etiqueta descriptiva encima de cada demo */
+.demo-label {
+  font-family: monospace;
+  font-size: 0.8em;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* Subtítulo secundario (valor por defecto) */
+.subtitulo-default {
+  font-weight: normal;
+  font-size: 0.85em;
+  color: #888;
+}
+
+/* Contenedor de demo del ejemplo completo */
+.flex-demo-completo {
+  min-height: 64px;
+}
+
+/* Demo del centrado vertical/horizontal */
+.flex-demo-centrado {
+  height: 120px;
+}
+
+
+/* =============================================
+   VARIANTES DE FLEX-DEMO PARA CADA PROPIEDAD
+   Cada clase aplica la combinación exacta
+   que se muestra en esa sección.
+============================================= */
+
+/* flex-direction */
+.fd-row          { display: flex; flex-direction: row;            gap: 8px; }
+.fd-row-reverse  { display: flex; flex-direction: row-reverse;    gap: 8px; }
+.fd-column       { display: flex; flex-direction: column;         gap: 8px; }
+.fd-col-reverse  { display: flex; flex-direction: column-reverse; gap: 8px; }
+
+/* justify-content */
+.jc-flex-start   { display: flex; justify-content: flex-start;   gap: 8px; }
+.jc-center       { display: flex; justify-content: center;       gap: 8px; }
+.jc-flex-end     { display: flex; justify-content: flex-end;     gap: 8px; }
+.jc-space-between{ display: flex; justify-content: space-between; }
+.jc-space-around { display: flex; justify-content: space-around; }
+.jc-space-evenly { display: flex; justify-content: space-evenly; }
+
+/* align-items */
+.ai-stretch      { display: flex; align-items: stretch;    gap: 8px; }
+.ai-flex-start   { display: flex; align-items: flex-start; gap: 8px; }
+.ai-center       { display: flex; align-items: center;     gap: 8px; }
+.ai-flex-end     { display: flex; align-items: flex-end;   gap: 8px; }
+
+/* gap */
+.gap-ninguno     { display: flex; }
+.gap-8           { display: flex; gap: 8px; }
+.gap-24          { display: flex; gap: 24px; }
+
+/* ejemplo completo */
+.ejemplo-completo {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* centrado total */
+.centrado-total {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* sin flex (demo comparativo) */
+.sin-flex-item {
+  margin-bottom: 6px;
+}
+
+/* flex-wrap */
+.fw-nowrap       { display: flex; flex-wrap: nowrap;         gap: 8px; }
+.fw-wrap         { display: flex; flex-wrap: wrap;           gap: 8px; }
+.fw-wrap-reverse { display: flex; flex-wrap: wrap-reverse;   gap: 8px; }
+
+/* flex-shrink: ítem con ancho base para que el shrink sea visible */
+.flex-item-base {
+  width: 180px;
+  min-width: 0;
+}
+
+/* variantes de flex-shrink */
+.fs-cero { flex-shrink: 0; }
+.fs-tres { flex-shrink: 3; }
+
+
+/* =============================================
+   NAVBAR — barra de navegación con Flexbox
+   Dos niveles de contenedores flex:
+   - .navbar distribuye logo y links
+   - .navbar-links pone los ítems en fila con gap
+============================================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e3a5f;
+  padding: 12px 24px;
+  border-radius: 6px;
+  gap: 16px;
+}
+
+.navbar-logo {
+  color: white;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links a {
+  color: #90caf9;
+  text-decoration: none;
+  font-size: 0.95em;
+}
+
+
+/* =============================================
+   GALERÍA DE TARJETAS — layout con Flexbox
+   flex-wrap permite que las tarjetas pasen
+   a la siguiente línea cuando no caben.
+   flex: 1 hace que todas crezcan por igual.
+============================================= */
+
+.galeria {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  background-color: #f0f4f9;
+  border: 1px solid #c5d5e8;
+  border-radius: 8px;
+  padding: 20px 16px;
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+}
+
+.tarjeta h4 {
+  margin: 0 0 8px;
+  color: #1e3a5f;
+  font-size: 0.95em;
+}
+
+.tarjeta p {
+  margin: 0;
+  font-size: 0.85em;
+  color: #555;
+}
+
+
+/* =============================================
+   RESPONSIVE: en pantallas pequeñas
+   la galería apila las tarjetas en columna
+============================================= */
+
+@media (max-width: 600px) {
+  .galeria {
+    flex-direction: column;
+  }
+}
