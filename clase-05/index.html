@@ -5,210 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clase 05 - Diseño Web Responsive</title>
 
-    <!-- CSS externo: demo de Mobile First con media queries -->
+    <!-- Todo el CSS está en styles.css -->
     <link rel="stylesheet" href="styles.css" />
-
-    <!-- CSS interno: estilos base de la página y demos visuales -->
-    <style>
-
-      /* ── Base de la página ───────────────────────── */
-
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #f8f4f4;
-        color: #333;
-        margin: 0;
-        padding: 0;
-      }
-
-      header {
-        background-color: #1e3a5f;
-        color: white;
-        padding: 20px 40px;
-      }
-
-      header a {
-        color: #90caf9;
-        text-decoration: none;
-        font-size: 0.9em;
-      }
-
-      main {
-        max-width: 860px;
-        margin: 40px auto;
-        padding: 0 24px 60px;
-      }
-
-      section {
-        background-color: white;
-        border: 1px solid #dde3ea;
-        border-radius: 8px;
-        padding: 28px 32px;
-        margin-bottom: 32px;
-      }
-
-      h2 {
-        color: #1e3a5f;
-        border-bottom: 3px solid #1976d2;
-        padding-bottom: 8px;
-        margin-top: 0;
-      }
-
-      h3 {
-        color: #444;
-        margin-top: 28px;
-      }
-
-      h4 {
-        color: #444;
-        margin-top: 20px;
-        margin-bottom: 8px;
-      }
-
-      .caja-codigo {
-        background-color: #1e1e2e;
-        color: #cdd6f4;
-        padding: 16px 20px;
-        border-radius: 6px;
-        font-family: monospace;
-        font-size: 0.9em;
-        line-height: 1.7;
-        margin: 12px 0;
-        overflow-x: auto;
-        white-space: pre;
-      }
-
-      .resultado {
-        background-color: #f0fdf4;
-        border: 1px dashed #4caf50;
-        border-radius: 6px;
-        padding: 16px 20px;
-        margin: 12px 0;
-      }
-
-      .etiq {
-        background-color: #e8edf2;
-        font-family: monospace;
-        font-size: 0.88em;
-        padding: 2px 6px;
-        border-radius: 3px;
-        color: #c0392b;
-      }
-
-      /* ── Demo del viewport ───────────────────────── */
-
-      .demo-dispositivos {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-      }
-
-      .demo-dispositivo {
-        border: 2px solid #1976d2;
-        border-radius: 6px;
-        padding: 10px 14px;
-        text-align: center;
-        font-family: monospace;
-        font-size: 0.8em;
-        color: #1e3a5f;
-        background-color: #e8f0fb;
-        min-width: 110px;
-      }
-
-      .demo-dispositivo span {
-        display: block;
-        font-size: 1.5em;
-        margin-bottom: 4px;
-      }
-
-      /* ── Demo del Box Model visual ───────────────── */
-
-      /* Capa de margen */
-      .bm-margin {
-        background-color: #fff3cd;
-        border: 2px dashed #e6a817;
-        border-radius: 6px;
-        padding: 14px;
-        font-size: 0.78em;
-        font-family: monospace;
-        color: #856404;
-        text-align: center;
-      }
-
-      /* Capa de borde */
-      .bm-border {
-        background-color: #f8d7da;
-        border: 4px solid #b71c1c;
-        border-radius: 4px;
-        padding: 14px;
-        margin-top: 8px;
-        font-size: 0.78em;
-        font-family: monospace;
-        color: #b71c1c;
-        text-align: center;
-      }
-
-      /* Capa de padding */
-      .bm-padding {
-        background-color: #d4edda;
-        border: 2px dashed #2e7d32;
-        border-radius: 3px;
-        padding: 14px;
-        margin-top: 8px;
-        font-size: 0.78em;
-        font-family: monospace;
-        color: #1b5e20;
-        text-align: center;
-      }
-
-      /* Capa de contenido */
-      .bm-content {
-        background-color: #cce5ff;
-        border: 2px solid #004085;
-        border-radius: 3px;
-        padding: 12px;
-        margin-top: 8px;
-        font-size: 0.78em;
-        font-family: monospace;
-        color: #004085;
-        text-align: center;
-        font-weight: bold;
-      }
-
-      /* ── Demo box-sizing ─────────────────────────── */
-
-      .demo-boxsizing {
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-      }
-
-      .caja-sin {
-        width: 200px;
-        padding: 20px;
-        border: 4px solid #b71c1c;
-        background-color: #f8d7da;
-        font-family: monospace;
-        font-size: 0.8em;
-        color: #b71c1c;
-        border-radius: 4px;
-      }
-
-      .caja-con {
-        width: 200px;
-        padding: 20px;
-        border: 4px solid #2e7d32;
-        background-color: #d4edda;
-        box-sizing: border-box;
-        font-family: monospace;
-        font-size: 0.8em;
-        color: #1b5e20;
-        border-radius: 4px;
-      }
-
-    </style>
   </head>
   <body>
 
@@ -247,7 +45,7 @@
               Escritorio<br>~1440px
             </div>
           </div>
-          <p style="font-size: 0.85em; color: #555; margin-top: 10px; margin-bottom: 0;">La misma página web debe funcionar correctamente en todos estos dispositivos.</p>
+          <p class="nota">La misma página web debe funcionar correctamente en todos estos dispositivos.</p>
         </div>
 
         <h3>¿Por qué es importante?</h3>
@@ -273,11 +71,11 @@
         <div class="caja-codigo">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</div>
 
         <div class="resultado">
-          <ul style="margin: 0; font-size: 0.9em;">
+          <ul class="lista-resultado">
             <li><span class="etiq">width=device-width</span>: el ancho del viewport es igual al ancho del dispositivo.</li>
             <li><span class="etiq">initial-scale=1.0</span>: el zoom inicial es 1 (sin zoom aplicado).</li>
           </ul>
-          <p style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 0;">Sin esta etiqueta, los navegadores móviles simulan un viewport de escritorio y el diseño responsive no funciona.</p>
+          <p class="nota">Sin esta etiqueta, los navegadores móviles simulan un viewport de escritorio y el diseño responsive no funciona.</p>
         </div>
       </section>
 
@@ -322,34 +120,34 @@ body {
 }</div>
 
         <div class="resultado">
-          <p style="margin: 0; font-size: 0.9em;">En este ejemplo, el fondo será blanco en pantallas pequeñas, pero cambiará a gris claro cuando el ancho sea de al menos 768px.</p>
+          <p class="texto-demo">En este ejemplo, el fondo será blanco en pantallas pequeñas, pero cambiará a gris claro cuando el ancho sea de al menos 768px.</p>
         </div>
 
         <h3>Breakpoints típicos</h3>
         <div class="resultado">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+          <table class="tabla-demo">
             <thead>
-              <tr style="background-color: #1e3a5f; color: white;">
-                <th style="padding: 8px 12px; text-align: left;">Dispositivo</th>
-                <th style="padding: 8px 12px; text-align: left;">Breakpoint aproximado</th>
+              <tr>
+                <th>Dispositivo</th>
+                <th>Breakpoint aproximado</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 8px 12px;">Móvil</td>
-                <td style="padding: 8px 12px; font-family: monospace;">hasta 600px</td>
+              <tr>
+                <td>Móvil</td>
+                <td class="mono">hasta 600px</td>
               </tr>
-              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
-                <td style="padding: 8px 12px;">Tablet</td>
-                <td style="padding: 8px 12px; font-family: monospace;">600px – 960px</td>
+              <tr class="fila-alt">
+                <td>Tablet</td>
+                <td class="mono">600px – 960px</td>
               </tr>
               <tr>
-                <td style="padding: 8px 12px;">Escritorio</td>
-                <td style="padding: 8px 12px; font-family: monospace;">960px en adelante</td>
+                <td>Escritorio</td>
+                <td class="mono">960px en adelante</td>
               </tr>
             </tbody>
           </table>
-          <p style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 0;">Los valores exactos no son universales: dependen del diseño de cada proyecto.</p>
+          <p class="nota">Los valores exactos no son universales: dependen del diseño de cada proyecto.</p>
         </div>
       </section>
 
@@ -419,11 +217,11 @@ contenido → padding → borde → margen</div>
         <div class="resultado">
           <div class="demo-boxsizing">
             <div>
-              <p style="font-size: 0.8em; font-family: monospace; margin: 0 0 6px; color: #b71c1c;">Sin box-sizing: ancho real = 248px</p>
+              <p class="label-sin">Sin box-sizing: ancho real = 248px</p>
               <div class="caja-sin">width: 200px<br>+ padding: 20px<br>+ border: 4px</div>
             </div>
             <div>
-              <p style="font-size: 0.8em; font-family: monospace; margin: 0 0 6px; color: #2e7d32;">Con box-sizing: border-box → ancho real = 200px</p>
+              <p class="label-con">Con box-sizing: border-box → ancho real = 200px</p>
               <div class="caja-con">width: 200px<br>+ padding: 20px<br>+ border: 4px</div>
             </div>
           </div>
@@ -445,7 +243,7 @@ contenido → padding → borde → margen</div>
 }</div>
 
         <div class="resultado">
-          <p style="margin: 0; font-size: 0.9em;">Con <span class="etiq">box-sizing: border-box</span> el elemento siempre ocupará exactamente el ancho y alto que se le declara, sin importar el padding y border que tenga.</p>
+          <p class="texto-demo">Con <span class="etiq">box-sizing: border-box</span> el elemento siempre ocupará exactamente el ancho y alto que se le declara, sin importar el padding y border que tenga.</p>
         </div>
       </section>
 
@@ -467,25 +265,25 @@ contenido → padding → borde → margen</div>
 
         <h3>Desktop First vs Mobile First</h3>
         <div class="resultado">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+          <table class="tabla-demo">
             <thead>
-              <tr style="background-color: #1e3a5f; color: white;">
-                <th style="padding: 8px 12px; text-align: left;">Desktop First</th>
-                <th style="padding: 8px 12px; text-align: left;">Mobile First</th>
+              <tr>
+                <th>Desktop First</th>
+                <th>Mobile First</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 8px 12px;">Se diseña para escritorio primero</td>
-                <td style="padding: 8px 12px;">Se diseña para móvil primero</td>
+              <tr>
+                <td>Se diseña para escritorio primero</td>
+                <td>Se diseña para móvil primero</td>
               </tr>
-              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
-                <td style="padding: 8px 12px;">Se usa <span class="etiq">max-width</span> en las media queries</td>
-                <td style="padding: 8px 12px;">Se usa <span class="etiq">min-width</span> en las media queries</td>
+              <tr class="fila-alt">
+                <td>Se usa <span class="etiq">max-width</span> en las media queries</td>
+                <td>Se usa <span class="etiq">min-width</span> en las media queries</td>
               </tr>
               <tr>
-                <td style="padding: 8px 12px;">Se agregan estilos para achicar</td>
-                <td style="padding: 8px 12px;">Se agregan estilos para agrandar</td>
+                <td>Se agregan estilos para achicar</td>
+                <td>Se agregan estilos para agrandar</td>
               </tr>
             </tbody>
           </table>
@@ -574,33 +372,33 @@ contenido → padding → borde → margen</div>
 
         <h3>Relación entre los conceptos</h3>
         <div class="resultado">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+          <table class="tabla-demo">
             <thead>
-              <tr style="background-color: #1e3a5f; color: white;">
-                <th style="padding: 8px 12px; text-align: left;">Tecnología / Concepto</th>
-                <th style="padding: 8px 12px; text-align: left;">Rol en el responsive design</th>
+              <tr>
+                <th>Tecnología / Concepto</th>
+                <th>Rol en el responsive design</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 8px 12px;"><strong>HTML</strong></td>
-                <td style="padding: 8px 12px;">Aporta la estructura del contenido</td>
+              <tr>
+                <td><strong>HTML</strong></td>
+                <td>Aporta la estructura del contenido</td>
               </tr>
-              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
-                <td style="padding: 8px 12px;"><strong>CSS</strong></td>
-                <td style="padding: 8px 12px;">Define la presentación visual</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 8px 12px;"><strong>Layout</strong></td>
-                <td style="padding: 8px 12px;">Organiza la distribución de los bloques</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
-                <td style="padding: 8px 12px;"><strong>Media queries</strong></td>
-                <td style="padding: 8px 12px;">Adaptan la distribución según el dispositivo</td>
+              <tr class="fila-alt">
+                <td><strong>CSS</strong></td>
+                <td>Define la presentación visual</td>
               </tr>
               <tr>
-                <td style="padding: 8px 12px;"><strong>Box Model</strong></td>
-                <td style="padding: 8px 12px;">Controla con precisión el espacio de cada elemento</td>
+                <td><strong>Layout</strong></td>
+                <td>Organiza la distribución de los bloques</td>
+              </tr>
+              <tr class="fila-alt">
+                <td><strong>Media queries</strong></td>
+                <td>Adaptan la distribución según el dispositivo</td>
+              </tr>
+              <tr>
+                <td><strong>Box Model</strong></td>
+                <td>Controla con precisión el espacio de cada elemento</td>
               </tr>
             </tbody>
           </table>
