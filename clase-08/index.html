@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 08 - Introducción a JavaScript</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 08 - DAW 2026</h1>
+      <h2>Introducción a JavaScript</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: ¿QUÉ ES JAVASCRIPT?
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es JavaScript?</h2>
+        <p>
+          JavaScript es un lenguaje de programación interpretado y una de las tecnologías
+          fundamentales del desarrollo web. Junto con HTML y CSS, forma parte de la base del
+          desarrollo frontend:
+        </p>
+        <ul>
+          <li><strong>HTML</strong> define la estructura del contenido;</li>
+          <li><strong>CSS</strong> define la presentación visual;</li>
+          <li><strong>JavaScript</strong> agrega comportamiento, lógica e interactividad.</li>
+        </ul>
+        <p>
+          Gracias a JavaScript, una página web puede responder a acciones del usuario, modificar
+          contenido dinámicamente, validar formularios, mostrar mensajes, realizar cálculos y
+          comunicarse con servicios externos.
+        </p>
+
+        <h3>¿Para qué se utiliza JavaScript en la Web?</h3>
+        <p>Algunos ejemplos de uso son:</p>
+        <ul>
+          <li>mostrar u ocultar elementos;</li>
+          <li>validar campos de un formulario;</li>
+          <li>responder al clic de un botón;</li>
+          <li>modificar textos o estilos dinámicamente;</li>
+          <li>crear menús interactivos;</li>
+          <li>realizar cálculos;</li>
+          <li>consumir información desde una API;</li>
+          <li>construir aplicaciones web completas.</li>
+        </ul>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 2: INCLUIR JAVASCRIPT EN HTML
+      ============================================================ -->
+      <section>
+        <h2>Incluir JavaScript en HTML</h2>
+        <p>
+          JavaScript puede incluirse dentro de un archivo HTML utilizando la etiqueta
+          <span class="etiq">&lt;script&gt;</span>. La forma recomendada para esta etapa es
+          vincular un archivo externo:
+        </p>
+        <div class="caja-codigo">&lt;script src="script.js"&gt;&lt;/script&gt;</div>
+        <p>
+          Este <span class="etiq">&lt;script&gt;</span> se coloca antes del cierre de
+          <span class="etiq">&lt;/body&gt;</span>, para que el navegador primero cargue la
+          estructura HTML y luego ejecute el código JavaScript.
+        </p>
+        <div class="caja-codigo">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Introducción a JavaScript&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mi primera página con JavaScript&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+        <p>Luego, dentro de <span class="etiq">script.js</span>:</p>
+        <div class="caja-codigo">console.log("JavaScript vinculado correctamente");</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 3: SENTENCIAS Y COMENTARIOS
+      ============================================================ -->
+      <section>
+        <h2>Sentencias y comentarios</h2>
+        <p>
+          Una <strong>sentencia</strong> es una instrucción que el navegador puede ejecutar.
+          <span class="etiq">console.log()</span> permite mostrar un mensaje en la consola del
+          navegador, muy útil para probar y verificar valores.
+        </p>
+        <div class="caja-codigo">console.log("Hola mundo");</div>
+
+        <h3>Comentarios</h3>
+        <p>
+          Los comentarios permiten escribir aclaraciones dentro del código. No se ejecutan, pero
+          sirven para documentar o explicar partes del programa.
+        </p>
+        <div class="caja-codigo">// Este es un comentario de una línea
+
+/*
+  Este es un comentario
+  de varias líneas
+*/</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 4: VARIABLES Y TIPOS DE DATOS
+      ============================================================ -->
+      <section>
+        <h2>Variables</h2>
+        <p>
+          Las variables permiten almacenar datos para utilizarlos posteriormente. En esta materia
+          trabajaremos con la sintaxis de <strong>ECMAScript 5</strong>, declarando variables con
+          <span class="etiq">var</span>.
+        </p>
+        <div class="caja-codigo">var nombre = "Juan";
+var edad = 20;</div>
+        <p>Una variable puede cambiar su valor durante la ejecución:</p>
+        <div class="caja-codigo">var contador = 1;
+contador = contador + 1;
+console.log(contador);</div>
+
+        <h3>Tipos de datos básicos</h3>
+        <p>
+          Cada variable en JavaScript almacena un valor con un <strong>tipo de dato</strong>
+          determinado. Los tipos primitivos son los más simples y son la base del lenguaje.
+          Podemos consultarlos con el operador <span class="etiq">typeof</span>.
+        </p>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 4b: TIPOS DE DATOS PRIMITIVOS
+      ============================================================ -->
+      <section>
+        <h2>Tipos de datos primitivos</h2>
+        <p>
+          JavaScript define <strong>siete tipos de datos primitivos</strong>. A diferencia de los
+          objetos, los primitivos son inmutables: su valor no puede modificarse directamente.
+        </p>
+
+        <h3>String — cadena de texto</h3>
+        <p>
+          Representa texto. Se escribe entre comillas simples <span class="etiq">'...'</span>
+          o dobles <span class="etiq">"..."</span>.
+        </p>
+        <div class="caja-codigo">var nombre = "Laura";
+var saludo = 'Hola mundo';
+
+console.log(nombre);            // Laura
+console.log(typeof nombre);     // string
+console.log(saludo.length);     // 10  (cantidad de caracteres)</div>
+
+        <h3>Number — número</h3>
+        <p>
+          Representa tanto números enteros como decimales. También incluye los valores especiales
+          <span class="etiq">Infinity</span> y <span class="etiq">NaN</span> (Not a Number).
+        </p>
+        <div class="caja-codigo">var edad     = 25;
+var precio   = 99.99;
+var invalido = 10 / "texto";   // NaN
+
+console.log(edad);              // 25
+console.log(typeof edad);       // number
+console.log(precio);            // 99.99
+console.log(invalido);          // NaN
+console.log(typeof invalido);   // number</div>
+
+        <h3>Boolean — booleano</h3>
+        <p>
+          Solo puede valer <span class="etiq">true</span> (verdadero) o
+          <span class="etiq">false</span> (falso). Es fundamental para controlar el flujo del
+          programa con condicionales.
+        </p>
+        <div class="caja-codigo">var estaActivo  = true;
+var estaVencido = false;
+
+console.log(estaActivo);          // true
+console.log(typeof estaActivo);   // boolean
+console.log(10 > 5);              // true
+console.log(10 === "10");          // false</div>
+
+        <h3>Undefined — sin valor asignado</h3>
+        <p>
+          Una variable declarada pero a la que no se le asignó ningún valor tiene el tipo
+          <span class="etiq">undefined</span>.
+        </p>
+        <div class="caja-codigo">var apellido;
+
+console.log(apellido);          // undefined
+console.log(typeof apellido);   // undefined</div>
+
+        <h3>Null — ausencia intencional de valor</h3>
+        <p>
+          <span class="etiq">null</span> se usa para indicar explícitamente que una variable
+          no tiene valor. A diferencia de <span class="etiq">undefined</span>, es una
+          asignación deliberada.
+        </p>
+        <div class="caja-codigo">var usuarioActual = null;
+
+console.log(usuarioActual);         // null
+console.log(typeof usuarioActual);  // object  ← comportamiento histórico de JS</div>
+
+        <h3>NaN — Not a Number</h3>
+        <p>
+          Es el resultado de operaciones matemáticas inválidas. Aunque <span class="etiq">typeof NaN</span>
+          devuelve <span class="etiq">"number"</span>, no es un número válido.
+          Se puede verificar con <span class="etiq">isNaN()</span>.
+        </p>
+        <div class="caja-codigo">var resultado = "texto" * 3;
+
+console.log(resultado);         // NaN
+console.log(typeof resultado);  // number
+console.log(isNaN(resultado));  // true</div>
+
+        <h3>Resumen con typeof</h3>
+        <div class="caja-codigo">var texto    = "Hola";
+var numero   = 42;
+var decimal  = 3.14;
+var activo   = true;
+var sinValor;
+var vacio    = null;
+
+console.log(typeof texto);    // string
+console.log(typeof numero);   // number
+console.log(typeof decimal);  // number
+console.log(typeof activo);   // boolean
+console.log(typeof sinValor); // undefined
+console.log(typeof vacio);    // object</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 5: OPERADORES
+      ============================================================ -->
+      <section>
+        <h2>Operadores</h2>
+
+        <h3>Aritméticos</h3>
+        <div class="caja-codigo">var suma           = 10 + 5;
+var resta          = 10 - 5;
+var multiplicacion = 10 * 5;
+var division       = 10 / 5;
+console.log(suma);
+console.log(resta);
+console.log(multiplicacion);
+console.log(division);</div>
+
+        <h3>De comparación</h3>
+        <div class="caja-codigo">console.log(10 &gt;  5);   // true
+console.log(10 &lt;  5);   // false
+console.log(10 === 10); // true
+console.log(10 !== 5);  // true</div>
+
+        <h3>Lógicos</h3>
+        <p>Permiten combinar condiciones. El operador <span class="etiq">&amp;&amp;</span> indica que ambas deben cumplirse.</p>
+        <div class="caja-codigo">var edad = 20;
+var tieneDocumento = true;
+
+if (edad &gt;= 18 &amp;&amp; tieneDocumento === true) {
+  console.log("Puede ingresar");
+} else {
+  console.log("No puede ingresar");
+}</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 6: JAVASCRIPT Y RESOLUCIÓN DE PROBLEMAS
+      ============================================================ -->
+      <section>
+        <h2>JavaScript y resolución de problemas</h2>
+        <p>
+          Aprender JavaScript implica desarrollar la capacidad de analizar un problema, dividirlo
+          en pasos y construir una solución lógica. Para resolver un problema con código, podemos
+          seguir esta secuencia:
+        </p>
+        <ol>
+          <li>Comprender el problema.</li>
+          <li>Identificar los datos de entrada.</li>
+          <li>Definir qué resultado se espera obtener.</li>
+          <li>Pensar los pasos necesarios para llegar a ese resultado.</li>
+          <li>Escribir el algoritmo.</li>
+          <li>Traducir el algoritmo a JavaScript.</li>
+          <li>Probar la solución.</li>
+          <li>Corregir errores si fuera necesario.</li>
+        </ol>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 7: EJEMPLOS INTEGRADORES
+      ============================================================ -->
+      <section>
+        <h2>Ejemplo 1: número positivo, negativo o cero</h2>
+        <p><strong>Problema:</strong> determinar si un número es positivo, negativo o cero.</p>
+        <div class="caja-codigo">var numero = 5;
+
+if (numero &gt; 0) {
+  console.log("El número es positivo");
+} else if (numero &lt; 0) {
+  console.log("El número es negativo");
+} else {
+  console.log("El número es cero");
+}</div>
+      </section>
+
+      <section>
+        <h2>Ejemplo 2: calcular el promedio de notas</h2>
+        <p><strong>Problema:</strong> calcular el promedio de tres notas y determinar si el estudiante aprueba o desaprueba.</p>
+        <div class="caja-codigo">var nota1 = 8;
+var nota2 = 7;
+var nota3 = 6;
+var suma = nota1 + nota2 + nota3;
+var promedio = suma / 3;
+
+console.log("El promedio es: " + promedio);
+
+if (promedio &gt;= 6) {
+  console.log("El estudiante aprueba");
+} else {
+  console.log("El estudiante desaprueba");
+}</div>
+      </section>
+
+      <section>
+        <h2>Ejemplo 3: mostrar una lista de nombres</h2>
+        <p><strong>Problema:</strong> recorrer una lista de alumnos y mostrar cada nombre por consola.</p>
+        <div class="caja-codigo">var alumnos = ["Ana", "Juan", "María", "Pedro"];
+
+for (var i = 0; i &lt; alumnos.length; i++) {
+  console.log(alumnos[i]);
+}</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 8: CONSIDERACIONES ES5
+      ============================================================ -->
+      <section>
+        <h2>Consideraciones sobre ECMAScript 5</h2>
+        <p>En esta etapa trabajaremos con la sintaxis de <strong>ES5</strong>. Esto incluye:</p>
+        <ul>
+          <li>declaración de variables con <span class="etiq">var</span>;</li>
+          <li>funciones declaradas con <span class="etiq">function</span>;</li>
+          <li>concatenación de textos con el operador <span class="etiq">+</span>;</li>
+          <li>estructuras condicionales con <span class="etiq">if</span>, <span class="etiq">else if</span> y <span class="etiq">else</span>;</li>
+          <li>bucles tradicionales como <span class="etiq">for</span>.</li>
+        </ul>
+        <div class="caja-codigo">var nombre = "Sofía";
+
+function saludar(nombreAlumno) {
+  return "Hola, " + nombreAlumno;
+}
+
+console.log(saludar(nombre));</div>
+        <p>
+          Más adelante podrán encontrarse con sintaxis más moderna
+          (<span class="etiq">let</span>, <span class="etiq">const</span>, arrow functions,
+          template literals), pero primero consolidaremos los fundamentos con ES5.
+        </p>
+      </section>
+
+    </main>
+  </body>
+  </html>
