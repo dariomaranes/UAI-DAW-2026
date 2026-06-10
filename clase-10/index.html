@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 10 - JavaScript: Async & Cliente-Servidor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 10 - DAW 2026</h1>
+      <h2>JavaScript - Async &amp; Arquitectura Cliente-Servidor</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: ARQUITECTURA CLIENTE-SERVIDOR
+      ============================================================ -->
+      <section>
+        <h2>Arquitectura cliente-servidor</h2>
+        <p>
+          La arquitectura <strong>cliente-servidor</strong> es el modelo de comunicación
+          que usan las aplicaciones web. Intervienen dos partes:
+        </p>
+        <ul>
+          <li><strong>Cliente</strong>: quien realiza la solicitud (el navegador).</li>
+          <li><strong>Servidor</strong>: quien recibe, procesa y responde a esa solicitud.</li>
+        </ul>
+
+        <div class="esquema-cs">
+          <div>🌐 Cliente (navegador)</div>
+          <div class="flecha">↓ Solicitud HTTP</div>
+          <div>🖥️ Servidor</div>
+          <div class="flecha">↓ Respuesta (HTML, JSON, etc.)</div>
+          <div>🌐 Cliente (navegador)</div>
+        </div>
+
+        <h3>Partes de una URL</h3>
+        <p>Cada URL identifica de forma única un recurso en la Web:</p>
+        <div class="caja-codigo">http://www.ejemplo.com:80/ruta/recurso.html?clave=valor#ancla
+
+  http          → protocolo
+  www.ejemplo.com → dominio
+  :80           → puerto (se omite si es el estándar: 80/443)
+  /ruta/recurso.html → ruta al archivo
+  ?clave=valor  → parámetros de consulta
+  #ancla        → ancla dentro del documento</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 2: SÍNCRONO vs ASÍNCRONO
+      ============================================================ -->
+      <section>
+        <h2>Síncrono vs Asíncrono</h2>
+
+        <h3>Operación síncrona</h3>
+        <p>
+          El código se ejecuta <strong>línea por línea</strong>. Cada instrucción espera
+          a que la anterior termine antes de ejecutarse. Si una tarea demora mucho, el
+          programa se <strong>bloquea</strong>.
+        </p>
+        <div class="caja-codigo">console.log("§2 · Síncrono - Primero");
+console.log("§2 · Síncrono - Segundo");
+console.log("§2 · Síncrono - Tercero");
+
+// Resultado en consola:
+// §2 · Síncrono - Primero
+// §2 · Síncrono - Segundo
+// §2 · Síncrono - Tercero</div>
+
+        <h3>Operación asíncrona</h3>
+        <p>
+          Permite iniciar una tarea y <strong>continuar la ejecución sin esperar</strong>
+          a que finalice. Cuando la tarea termina, su resultado se procesa mediante un
+          mecanismo específico: callbacks, promesas, async/await.
+        </p>
+        <div class="caja-codigo">console.log("§2 · Asíncrono - Inicio");
+
+setTimeout(function() {
+  console.log("§2 · Asíncrono - Dentro del setTimeout (2 seg)");
+}, 2000);
+
+console.log("§2 · Asíncrono - Fin");
+
+// Resultado en consola:
+// §2 · Asíncrono - Inicio
+// §2 · Asíncrono - Fin
+// §2 · Asíncrono - Dentro del setTimeout (2 seg)  ← aparece después!</div>
+
+        <p>
+          Aunque <span class="etiq">setTimeout</span> aparece antes del último
+          <span class="etiq">console.log</span>, su función se ejecuta <em>más tarde</em>,
+          sin bloquear el resto del código.
+        </p>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 3: EVENT LOOP
+      ============================================================ -->
+      <section>
+        <h2>Event Loop</h2>
+        <p>
+          JavaScript se ejecuta en <strong>un único hilo</strong>, pero puede delegar
+          tareas al entorno del navegador (temporizadores, eventos, peticiones). El
+          <strong>Event Loop</strong> coordina cuándo esas tareas vuelven al flujo
+          principal.
+        </p>
+
+        <h3>Componentes principales</h3>
+        <ul>
+          <li><strong>Call Stack</strong>: pila donde se registran las funciones en ejecución.</li>
+          <li><strong>Web APIs</strong>: funcionalidades del navegador (<span class="etiq">setTimeout</span>, eventos DOM, etc.).</li>
+          <li><strong>Callback Queue</strong>: cola donde esperan los callbacks listos para ejecutarse.</li>
+          <li><strong>Event Loop</strong>: cuando el Call Stack está vacío, mueve callbacks de la cola al stack.</li>
+        </ul>
+
+        <h3>Ejemplo: setTimeout con 0 ms</h3>
+        <p>
+          Aunque el tiempo sea <strong>0</strong>, el callback no se ejecuta de inmediato.
+          Primero debe vaciarse el Call Stack.
+        </p>
+        <div class="caja-codigo">console.log("§3 · Event Loop - Inicio");
+
+setTimeout(function() {
+  console.log("§3 · Event Loop - Timeout (0 ms)");
+}, 0);
+
+console.log("§3 · Event Loop - Fin");
+
+// Resultado:
+// §3 · Event Loop - Inicio
+// §3 · Event Loop - Fin
+// §3 · Event Loop - Timeout (0 ms)   ← siempre al final</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 4: setTimeout y setInterval
+      ============================================================ -->
+      <section>
+        <h2>setTimeout y setInterval</h2>
+
+        <h3><span class="etiq">setTimeout</span></h3>
+        <p>
+          Ejecuta una función <strong>una sola vez</strong> después del tiempo indicado
+          (en milisegundos).
+        </p>
+        <div class="caja-codigo">setTimeout(function() {
+  console.log("§4 · setTimeout - Ejecutado después de 1500 ms");
+}, 1500);</div>
+
+        <h3><span class="etiq">setInterval</span></h3>
+        <p>
+          Ejecuta una función <strong>repetidamente</strong> cada cierto intervalo de
+          tiempo. Se detiene con <span class="etiq">clearInterval()</span>.
+        </p>
+        <div class="caja-codigo">var contador = 0;
+
+var intervalo = setInterval(function() {
+  contador = contador + 1;
+  console.log("§4 · setInterval - Contador: " + contador);
+
+  if (contador === 3) {
+    clearInterval(intervalo);
+    console.log("§4 · setInterval - Detenido en: " + contador);
+  }
+}, 1000);</div>
+
+        <h3>Demo interactiva</h3>
+        <div class="demo-box">
+          <p>Abrí la consola del navegador para ver los logs en tiempo real.</p>
+          <button id="btn-settimeout">Ejecutar setTimeout (2 seg)</button>
+          <button id="btn-iniciar-intervalo">Iniciar setInterval</button>
+          <button id="btn-detener-intervalo" class="btn-peligro">Detener setInterval</button>
+          <div class="demo-output" id="output-timers">— esperando acción —</div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 5: CALLBACKS
+      ============================================================ -->
+      <section>
+        <h2>Callbacks</h2>
+        <p>
+          Un <strong>callback</strong> es una función que se pasa como argumento a otra
+          función para ser ejecutada en algún momento posterior.
+        </p>
+
+        <h3>Callback simple</h3>
+        <div class="caja-codigo">function saludar(nombre, callback) {
+  console.log("§5 · Callback simple - Hola, " + nombre);
+  callback();
+}
+
+function despedir() {
+  console.log("§5 · Callback simple - Fin del saludo");
+}
+
+saludar("Juan", despedir);</div>
+
+        <h3>Callback en una operación asíncrona</h3>
+        <p>
+          Se simula una demora (como si se esperara respuesta de un servidor) usando
+          <span class="etiq">setTimeout</span>.
+        </p>
+        <div class="caja-codigo">function obtenerUsuario(callback) {
+  setTimeout(function() {
+    var usuario = { id: 1, nombre: "María" };
+    console.log("§5 · Callback async - Usuario obtenido del servidor");
+    callback(usuario);
+  }, 1000);
+}
+
+obtenerUsuario(function(usuario) {
+  console.log("§5 · Callback async - Procesando: " + usuario.nombre);
+});</div>
+
+        <h3>Callback Hell</h3>
+        <p>
+          Cuando se encadenan múltiples callbacks anidados, el código se vuelve difícil
+          de leer. Este problema motivó la aparición de las <strong>promesas</strong>.
+        </p>
+        <div class="caja-codigo">// Ejemplo de Callback Hell (NO recomendado)
+
+obtenerUsuario(function(usuario) {
+  obtenerPerfil(usuario.id, function(perfil) {
+    obtenerPreferencias(perfil.id, function(preferencias) {
+      console.log("§5 · Callback Hell - preferencias:", preferencias);
+      // ...y así se sigue anidando hacia la derecha
+    });
+  });
+});</div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 6: PROMESAS
+      ============================================================ -->
+      <section>
+        <h2>Promesas</h2>
+        <p>
+          Una <strong>promesa</strong> representa un valor que puede estar disponible
+          ahora, en el futuro o nunca. Tiene tres estados posibles:
+        </p>
+        <ul>
+          <li><strong>Pendiente</strong> <span class="badge badge-pendiente">pending</span>: la operación todavía no terminó.</li>
+          <li><strong>Resuelta</strong> <span class="badge badge-resuelta">fulfilled</span>: finalizó correctamente.</li>
+          <li><strong>Rechazada</strong> <span class="badge badge-rechazada">rejected</span>: ocurrió un error.</li>
+        </ul>
+
+        <h3>Crear y consumir una promesa</h3>
+        <div class="caja-codigo">function obtenerDatos() {
+  return new Promise(function(resolve, reject) {
+    setTimeout(function() {
+      var exito = true;
+
+      if (exito) {
+        resolve("§6 · Promesa - Datos recibidos correctamente");
+      } else {
+        reject("§6 · Promesa - Error al obtener datos");
+      }
+    }, 1500);
+  });
+}
+
+obtenerDatos()
+  .then(function(resultado) {
+    console.log(resultado);
+  })
+  .catch(function(error) {
+    console.log(error);
+  });</div>
+
+        <h3>Comparación: callbacks vs promesas</h3>
+        <div class="caja-codigo">// Con callbacks (Callback Hell)
+obtenerUsuario(function(usuario) {
+  obtenerPerfil(usuario.id, function(perfil) {
+    console.log(perfil);
+  });
+});
+
+// Con promesas (más legible)
+obtenerUsuario()
+  .then(function(usuario) {
+    return obtenerPerfil(usuario.id);
+  })
+  .then(function(perfil) {
+    console.log("§6 · Promesa encadenada - perfil:", perfil);
+  })
+  .catch(function(error) {
+    console.log("§6 · Promesa encadenada - error:", error);
+  });</div>
+
+        <h3>Demo interactiva</h3>
+        <div class="demo-box">
+          <p>Simulá una llamada asíncrona. Podés elegir si la operación termina bien o falla.</p>
+          <button id="btn-promesa-ok">Ejecutar promesa (éxito)</button>
+          <button id="btn-promesa-error" class="btn-peligro">Ejecutar promesa (error)</button>
+          <div class="demo-output" id="output-promesa">— esperando acción —</div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================
+           SECCIÓN 7: ASYNC / AWAIT
+      ============================================================ -->
+      <section>
+        <h2>async / await</h2>
+        <p>
+          <span class="etiq">async</span> y <span class="etiq">await</span> permiten
+          escribir código asíncrono con una sintaxis más parecida al código síncrono.
+          <strong>No reemplazan las promesas</strong>, sino que son una forma más cómoda
+          de trabajar con ellas.
+        </p>
+        <ul>
+          <li>Una función <span class="etiq">async</span> siempre devuelve una promesa.</li>
+          <li><span class="etiq">await</span> pausa la ejecución dentro de la función hasta que la promesa se resuelve.</li>
+          <li>Los errores se capturan con <span class="etiq">try / catch</span>.</li>
+        </ul>
+
+        <h3>Comparación: .then() vs async/await</h3>
+        <div class="caja-codigo">// Con .then()
+obtenerDatos()
+  .then(function(resultado) {
+    console.log(resultado);
+  })
+  .catch(function(error) {
+    console.log(error);
+  });
+
+// Con async / await (mismo comportamiento, más legible)
+async function ejecutar() {
+  try {
+    var resultado = await obtenerDatos();
+    console.log("§7 · async/await - resultado:", resultado);
+  } catch (error) {
+    console.log("§7 · async/await - error:", error);
+  }
+}
+
+ejecutar();</div>
+
+        <h3>Demo interactiva</h3>
+        <div class="demo-box">
+          <p>Igual que la demo de promesas, pero usando <span class="etiq">async/await</span> internamente.</p>
+          <button id="btn-async-ok">Ejecutar async/await (éxito)</button>
+          <button id="btn-async-error" class="btn-peligro">Ejecutar async/await (error)</button>
+          <div class="demo-output" id="output-async">— esperando acción —</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>DAW 2026 — Clase 10: JavaScript Async &amp; Arquitectura Cliente-Servidor</p>
+    </footer>
+
+  </body>
+</html>
