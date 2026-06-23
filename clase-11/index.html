@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clase 11 - HTTP y Persistencia de Datos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+
+    <header>
+      <a href="../index.html">← Volver al inicio</a>
+      <h1>Clase 11 - DAW 2026</h1>
+      <h2>HTTP y Persistencia de Datos en el Navegador</h2>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           SECCIÓN 1: HTTP
+      ============================================================ -->
+      <section>
+        <h2>¿Qué es HTTP?</h2>
+        <p>
+          <strong>HTTP</strong> (HyperText Transfer Protocol) es el protocolo que permite
+          la comunicación entre un cliente y un servidor en la Web.
+        </p>
+        <p>
+          El navegador actúa como <strong>cliente</strong>: realiza solicitudes al servidor
+          y este le devuelve una respuesta.
+        </p>
+
+        <div class="caja-codigo">Cliente → Solicitud HTTP → Servidor
+Cliente ← Respuesta HTTP ← Servidor</div>
+
+        <h3>Métodos HTTP principales</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="etiq">GET</span></td><td>Solicitar datos</td></tr>
+            <tr><td><span class="etiq">POST</span></td><td>Enviar datos para crear un recurso</td></tr>
+            <tr><td><span class="etiq">PUT</span></td><td>Reemplazar un recurso completo</td></tr>
+            <tr><td><span class="etiq">PATCH</span></td><td>Modificar parcialmente un recurso</td></tr>
+            <tr><td><span class="etiq">DELETE</span></td><td>Eliminar un recurso</td></tr>
+          </tbody>
+        </table>
+        <p>En esta clase nos enfocamos en <strong>GET</strong>, el método más usado para obtener datos desde una API.</p>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 2: API y JSON
+      ============================================================ -->
+      <section>
+        <h2>API y JSON</h2>
+
+        <h3>¿Qué es una API?</h3>
+        <p>
+          Una <strong>API</strong> es una interfaz que permite que una aplicación se comunique
+          con otra. En desarrollo web, las APIs exponen datos en formato JSON a través de una URL.
+        </p>
+        <p>Ejemplo de URL de una API:</p>
+        <div class="caja-codigo">https://jsonplaceholder.typicode.com/users</div>
+
+        <h3>¿Qué es JSON?</h3>
+        <p>
+          <strong>JSON</strong> (JavaScript Object Notation) es un formato de texto liviano
+          para representar datos. Aunque se parece a un objeto de JavaScript, es texto puro
+          y debe transformarse antes de usarlo.
+        </p>
+        <div class="caja-codigo">{
+  "id": 1,
+  "name": "Leanne Graham",
+  "email": "Sincere@april.biz"
+}</div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 3: FETCH
+      ============================================================ -->
+      <section>
+        <h2>Consumir una API con <span class="etiq">fetch</span></h2>
+        <p>
+          <strong>fetch</strong> permite realizar solicitudes HTTP desde JavaScript.
+          Devuelve una <em>promesa</em> que se resuelve con la respuesta del servidor.
+        </p>
+
+        <h3>Estructura básica</h3>
+        <div class="caja-codigo">fetch("https://jsonplaceholder.typicode.com/users")
+  .then(function(respuesta) {
+    if (!respuesta.ok) {
+      throw new Error("Error en la solicitud");
+    }
+    return respuesta.json();     // convierte el texto a datos JS
+  })
+  .then(function(usuarios) {
+    console.log(usuarios);       // array de objetos
+  })
+  .catch(function(error) {
+    console.log("Error: " + error.message);
+  });</div>
+
+        <ul>
+          <li><strong>.then()</strong> se ejecuta cuando la promesa se resuelve correctamente.</li>
+          <li><strong>respuesta.json()</strong> convierte el cuerpo de la respuesta a datos JavaScript.</li>
+          <li><strong>respuesta.ok</strong> indica si el servidor respondió con éxito (códigos 200–299).</li>
+          <li><strong>.catch()</strong> captura cualquier error de red o lanzado manualmente.</li>
+        </ul>
+
+        <h3>Demo: cargar usuarios desde la API</h3>
+        <div class="demo-box">
+          <p>Hace clic para solicitar los usuarios a <em>jsonplaceholder.typicode.com</em>.</p>
+          <button id="btnCargarUsuarios">Cargar usuarios</button>
+          <p id="estadoUsuarios" class="estado"></p>
+          <ul id="listaUsuarios"></ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 4: ASYNC / AWAIT
+      ============================================================ -->
+      <section>
+        <h2><span class="etiq">async</span> / <span class="etiq">await</span>: otra forma de escribir lo mismo</h2>
+        <p>
+          <strong>async/await</strong> es una sintaxis alternativa para trabajar con promesas.
+          El resultado es idéntico al encadenamiento con <span class="etiq">.then()</span>,
+          pero el código se lee de forma más lineal, similar a código síncrono.
+        </p>
+
+        <div class="comparacion">
+          <div>
+            <p class="comparacion-titulo">Con <strong>.then() / .catch()</strong></p>
+            <div class="caja-codigo">fetch("https://jsonplaceholder.typicode.com/users")
+  .then(function(respuesta) {
+    if (!respuesta.ok) {
+      throw new Error("Error en la solicitud");
+    }
+    return respuesta.json();
+  })
+  .then(function(usuarios) {
+    console.log(usuarios);
+  })
+  .catch(function(error) {
+    console.log("Error: " + error.message);
+  });</div>
+          </div>
+          <div>
+            <p class="comparacion-titulo">Con <strong>async / await</strong></p>
+            <div class="caja-codigo">async function cargarUsuarios() {
+  try {
+    var respuesta = await fetch(
+      "https://jsonplaceholder.typicode.com/users"
+    );
+    if (!respuesta.ok) {
+      throw new Error("Error en la solicitud");
+    }
+    var usuarios = await respuesta.json();
+    console.log(usuarios);
+  } catch (error) {
+    console.log("Error: " + error.message);
+  }
+}
+
+cargarUsuarios();</div>
+          </div>
+        </div>
+
+        <ul>
+          <li><span class="etiq">async</span> marca una función como asíncrona; siempre devuelve una promesa.</li>
+          <li><span class="etiq">await</span> pausa la ejecución <em>dentro de esa función</em> hasta que la promesa se resuelve.</li>
+          <li><span class="etiq">try / catch</span> reemplaza a <span class="etiq">.catch()</span> para capturar errores.</li>
+          <li>El resto del programa <strong>no se bloquea</strong>: async/await es azúcar sintáctica sobre promesas.</li>
+        </ul>
+
+        <h3>Demo: misma API, con async/await</h3>
+        <div class="demo-box">
+          <p>Carga la misma lista de usuarios usando <strong>async/await</strong>.</p>
+          <button id="btnAsyncAwait">Cargar con async/await</button>
+          <p id="estadoAsync" class="estado"></p>
+          <ul id="listaAsync"></ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 5: DATOS ANIDADOS
+      ============================================================ -->
+      <section>
+        <h2>Acceder a datos anidados</h2>
+        <p>
+          Antes de mostrar datos, conviene inspeccionarlos en la consola con
+          <span class="etiq">console.log(usuarios)</span> para entender su estructura.
+        </p>
+        <p>Cada usuario tiene propiedades simples y objetos anidados:</p>
+        <div class="caja-codigo">usuarios[i].name          // propiedad simple
+usuarios[i].email         // propiedad simple
+usuarios[i].address.city  // objeto anidado → address contiene city</div>
+
+        <h3>Demo: tarjetas con datos adicionales</h3>
+        <div class="demo-box">
+          <button id="btnTarjetas">Cargar tarjetas</button>
+          <p id="estadoTarjetas" class="estado"></p>
+          <section id="contenedorTarjetas"></section>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 6: PERSISTENCIA
+      ============================================================ -->
+      <section>
+        <h2>Persistencia de datos en el navegador</h2>
+        <p>Existen tres mecanismos principales para guardar información en el navegador:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Mecanismo</th>
+              <th>Duración</th>
+              <th>Uso típico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="etiq">localStorage</span></td>
+              <td>Permanente (hasta borrar manualmente)</td>
+              <td>Preferencias, datos locales</td>
+            </tr>
+            <tr>
+              <td><span class="etiq">sessionStorage</span></td>
+              <td>Solo mientras dure la pestaña</td>
+              <td>Datos temporales de sesión</td>
+            </tr>
+            <tr>
+              <td>Cookies</td>
+              <td>Configurable (puede tener vencimiento)</td>
+              <td>Autenticación, sesiones del servidor</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>localStorage</h3>
+        <div class="caja-codigo">// Guardar
+localStorage.setItem("nombre", "Ana");
+
+// Leer
+var nombre = localStorage.getItem("nombre");
+
+// Eliminar un ítem
+localStorage.removeItem("nombre");
+
+// Limpiar todo
+localStorage.clear();</div>
+
+        <h3>Guardar objetos y arrays</h3>
+        <p>
+          <span class="etiq">localStorage</span> solo guarda texto.
+          Para guardar objetos o arrays, hay que convertirlos con
+          <span class="etiq">JSON.stringify</span> y recuperarlos con
+          <span class="etiq">JSON.parse</span>.
+        </p>
+        <div class="caja-codigo">// Guardar un objeto
+var usuario = { id: 1, nombre: "Ana", email: "ana@email.com" };
+localStorage.setItem("usuario", JSON.stringify(usuario));
+
+// Recuperar el objeto
+var guardado = localStorage.getItem("usuario");
+if (guardado !== null) {
+  var usuario = JSON.parse(guardado);
+  console.log(usuario.nombre);  // "Ana"
+}</div>
+
+        <h3>Demo: guardar usuarios de la API en localStorage</h3>
+        <div class="demo-box">
+          <button id="btnGuardar">Obtener y guardar en localStorage</button>
+          <button id="btnLeer">Leer desde localStorage</button>
+          <button id="btnLimpiar">Limpiar localStorage</button>
+          <p id="estadoStorage" class="estado"></p>
+          <ul id="listaStorage"></ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN 7: BUENAS PRÁCTICAS
+      ============================================================ -->
+      <section>
+        <h2>Buenas prácticas al consumir APIs</h2>
+        <ul>
+          <li>Mostrar un mensaje de carga mientras se espera la respuesta.</li>
+          <li>Validar <span class="etiq">respuesta.ok</span> antes de parsear.</li>
+          <li>Manejar errores con <span class="etiq">.catch()</span>.</li>
+          <li>Inspeccionar la estructura de los datos con <span class="etiq">console.log</span> antes de renderizar.</li>
+          <li>No asumir que todos los campos existen en la respuesta.</li>
+          <li>Usar <span class="etiq">localStorage</span> solo cuando tenga sentido conservar los datos.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>DAW 2026 — Clase 11: HTTP y Persistencia de Datos</p>
+    </footer>
+
+  </body>
+</html>
